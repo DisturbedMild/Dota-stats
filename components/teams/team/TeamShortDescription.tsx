@@ -1,3 +1,5 @@
+"use client";
+
 import Image, { ImageLoaderProps } from "next/image";
 import { useParams } from "next/navigation";
 
@@ -8,8 +10,8 @@ const imageLoader = ({ src }: ImageLoaderProps) => {
 };
 
 const TeamShortDescription = () => {
-  const { teamId } = useParams();
-  const { data: teamDescription } = useTeamDescription(teamId.toString());
+  const { teamId } = useParams<{ teamId: string }>();
+  const { data: teamDescription } = useTeamDescription(teamId);
 
   return (
     <div className="flex gap-6 items-center mb-8">

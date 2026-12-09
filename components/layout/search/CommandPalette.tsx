@@ -1,14 +1,13 @@
 "use client";
 
 import { useContext, useEffect, useId, useMemo, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import { useTeams } from "@/common/api";
 import { APIContext } from "@/common/context/api-context";
 import { Team } from "@/types/teams/teams";
 import { cn } from "@/common/utils/cn";
-import { fetchData } from "@/common/utils/fetchData";
 import { passthroughLoader, steamLoader } from "@/common/utils/images";
 import { NAV_ITEMS } from "@/components/layout/navigation";
 import { ChevronRightIcon, HashIcon, SearchIcon } from "@/components/ui/icons";
@@ -55,12 +54,8 @@ const CommandPalette = ({ onClose }: { onClose: () => void }) => {
   const [active, setActive] = useState(0);
   const { heroes, items } = useContext(APIContext);
 
-  // Shares the cache with the Teams page (same query key).
-  const { data: teams } = useQuery<Team[]>({
-    queryKey: ["teams"],
-    queryFn: () => fetchData("https://api.opendota.com/api/teams"),
-    staleTime: 10 * 60 * 1000,
-  });
+  // Teams load only while the palette is open and share the Teams page cache.
+  const { data: teams } = useTeams() as { data: Team[] | undefined };
 
   useEffect(() => {
     inputRef.current?.focus();

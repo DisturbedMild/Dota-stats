@@ -1,4 +1,4 @@
-import itemsData from 'dotaconstants/build/items.json'
+import itemsData from '@dota-constants/items.json'
 
 import GameItem from "@/components/items/item/GameItem";
 import {Items} from "@/types/index";

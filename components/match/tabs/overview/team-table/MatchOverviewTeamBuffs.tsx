@@ -1,6 +1,6 @@
-import abilitiesData from "dotaconstants/build/abilities.json"
-import itemsData from "dotaconstants/build/items.json"
-import buffsData from "dotaconstants/build/permanent_buffs.json"
+import abilitiesData from "@dota-constants/abilities.json"
+import itemsData from "@dota-constants/items.json"
+import buffsData from "@dota-constants/permanent_buffs.json"
 import Image, {ImageLoaderProps} from "next/image";
 
 import {Ability, Items} from "@/types/index";
