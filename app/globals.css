@@ -2,17 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+ * Design tokens (RGB channels so Tailwind opacity modifiers work)
+ * ------------------------------------------------------------------------- */
 :root {
-  font-family: "Roboto", sans-serif;
-  background-color: #1b262c;
-  color: white;
+  --color-base: 9 11 16;
+  --color-surface: 17 21 29;
+  --color-elevated: 24 30 41;
+  --color-hover: 33 41 56;
+  --color-line: 39 48 64;
+
+  --color-fg: 231 234 240;
+  --color-muted: 156 165 182;
+  --color-subtle: 104 114 133;
+
+  --color-brand: 230 57 70;
+  --color-brand-strong: 255 84 96;
+  --color-gold: 240 180 66;
+  --color-link: 110 168 254;
+
+  --color-radiant: 92 205 120;
+  --color-dire: 238 82 74;
+  --color-win: 74 222 128;
+  --color-loss: 244 63 94;
+
+  --color-attr-str: 236 72 72;
+  --color-attr-agi: 52 211 120;
+  --color-attr-int: 56 170 248;
+  --color-attr-all: 232 180 72;
+
+  color-scheme: dark;
 }
 
-#root {
-  width: 100%;
-  height: 100vh;
+@layer base {
+  html {
+    @apply bg-base text-fg antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-base font-sans text-fg;
+    background-image:
+      radial-gradient(60rem 30rem at 10% -10%, rgb(var(--color-brand) / 0.10), transparent 60%),
+      radial-gradient(50rem 25rem at 100% 0%, rgb(var(--color-link) / 0.06), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-brand/40 text-white;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand/70 ring-offset-2 ring-offset-base;
+  }
+
+  * {
+    scrollbar-color: rgb(var(--color-line)) transparent;
+    scrollbar-width: thin;
+  }
 }
 
-body {
-  height: 100vh;
+/* ---------------------------------------------------------------------------
+ * Component classes – shared building blocks used across pages
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .card {
+    @apply rounded-xl border border-line/70 bg-surface/80 shadow-card backdrop-blur-sm;
+  }
+
+  .card-header {
+    @apply flex items-center gap-2 border-b border-line/70 px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider text-muted;
+  }
+
+  /* Header row of a data table / list */
+  .table-head {
+    @apply bg-elevated/80 text-xxs font-semibold uppercase tracking-wider text-muted;
+  }
+
+  .table-row {
+    @apply border-b border-line/50 transition-colors last:border-b-0 hover:bg-hover/50;
+  }
+
+  .link {
+    @apply text-link transition-colors hover:text-fg;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-white hover:bg-brand-strong;
+  }
+
+  .btn-ghost {
+    @apply btn text-muted hover:bg-hover hover:text-fg;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-base/60 px-3 py-2 text-sm text-fg placeholder:text-subtle transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/30 focus-visible:ring-offset-0;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-line/70 bg-elevated px-2 py-0.5 text-xxs font-medium uppercase tracking-wide text-muted;
+  }
+
+  .page-title {
+    @apply font-display text-2xl font-bold text-fg sm:text-3xl;
+  }
+
+  .skeleton {
+    @apply rounded-md bg-elevated;
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--color-elevated)) 0%,
+      rgb(var(--color-hover)) 50%,
+      rgb(var(--color-elevated)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
+  }
 }

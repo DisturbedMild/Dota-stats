@@ -1,14 +1,18 @@
-import TeamsSearchBar from "@/components/teams/TeamsSearchBar";
-import TeamsTable from "@/components/teams/TeamsTable";
+import type { Metadata } from "next";
 
-const TeamsPage = () => {
-  return (
-    <section>
-      <h1>Teams ranking calculated by Elo</h1>
-      <TeamsSearchBar />
-      <TeamsTable />
-    </section>
-  );
-};
+import TeamsTable from "@/components/teams/TeamsTable";
+import PageHeader from "@/components/ui/PageHeader";
+
+export const metadata: Metadata = { title: "Teams" };
+
+const TeamsPage = () => (
+  <section>
+    <PageHeader
+      title="Teams"
+      description="Professional teams ranked by Elo rating, from OpenDota."
+    />
+    <TeamsTable />
+  </section>
+);
 
 export default TeamsPage;

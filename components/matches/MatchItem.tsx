@@ -1,64 +1,64 @@
-import * as heroesData from "@dota-constants/heroes.json"
-import Image from "next/image";
+import Link from "next/link";
 
-import {convertTime} from "@/common/utils/convertTime";
-import {Hero} from "@/types/index";
+import { cn } from "@/common/utils/cn";
+import { convertTime } from "@/common/utils/convertTime";
+import HeroImage from "@/components/ui/media/HeroImage";
 
-import {MatchProps} from "./AsideMatches";
-import HeroIcon from "./HeroIcon";
+import { MatchProps } from "./AsideMatches";
 
-const getMatchHeroes = (heroes: Record<string, Hero>, team: number[]) => {
-  if (!heroes) return;
-  return team.map((id) => {
-    for (const key in heroes) {
-      if (heroes[key].id === id) {
-        return heroes[key]
-      }
-    }
-  });
-};
-
-const MatchItem = ({match}: { match: MatchProps }) => {
-  const heroes: Record<string, Hero> = heroesData;
-  const radiantHeroes = getMatchHeroes(heroes, match.radiant_team);
-  const direHeroes = getMatchHeroes(heroes, match.dire_team);
-  const matchDuration = convertTime(match.duration);
-  return (
-    <div className="p-2 bg-secondary/30 text-white transition-all">
-      <div className="flex items-center gap-2 mb-2">
-        <h3 className="text-xl">Match {match.match_id}</h3>
-        <Image
-          src={"/ranks/immortal.png"}
-          width={40}
-          height={40}
-          alt="Immortal Rank"
+const TeamRow = ({
+  side,
+  heroIds,
+  won,
+}: {
+  side: "Radiant" | "Dire";
+  heroIds: number[];
+  won: boolean;
+}) => (
+  <div className="flex items-center gap-2">
+    <span
+      className={cn(
+        "w-14 shrink-0 text-xxs font-semibold uppercase tracking-wider",
+        side === "Radiant" ? "text-radiant" : "text-dire",
+      )}
+    >
+      {side}
+      {won && <span className="ml-1 text-gold">★</span>}
+    </span>
+    <div className="grid flex-1 grid-cols-5 gap-1">
+      {heroIds.map((id) => (
+        <HeroImage
+          key={id}
+          heroId={id}
+          width={64}
+          height={36}
+          className="h-auto w-full rounded"
         />
-      </div>
-      <div
-        className={`${
-          match.radiant_win ? "text-green" : "text-error"
-        } text-center uppercase`}
-      >
-        Winner {match.radiant_win ? "Radiant" : "Dire"}
-      </div>
-      <div className="text-center">
-        {matchDuration.minutes}:{matchDuration.seconds}
-      </div>
-      <div>
-        <p className="mb-2 text-success text-left">Radian</p>
-        <div className="flex gap-2">
-          {radiantHeroes ? radiantHeroes.map((hero) => hero ?
-            <HeroIcon key={hero.id} name={hero.localized_name}/> : null) : null}
-        </div>
-      </div>
-      <div>
-        <p className="mt-4 mb-2 text-error text-left">Dire</p>
-        <div className="flex gap-2">
-          {direHeroes ? direHeroes.map((hero) => hero ?
-            <HeroIcon key={hero.id} name={hero.localized_name}/> : null) : null}
-        </div>
-      </div>
+      ))}
     </div>
+  </div>
+);
+
+const MatchItem = ({ match }: { match: MatchProps }) => {
+  const { minutes, seconds } = convertTime(match.duration);
+  const radiantWon = Boolean(match.radiant_win);
+
+  return (
+    <Link
+      href={`/matches/${match.match_id}`}
+      className="card group block space-y-2 p-3 transition-colors hover:border-brand/50 hover:bg-hover/40"
+    >
+      <div className="flex items-center justify-between text-xs">
+        <span className="font-mono text-muted transition-colors group-hover:text-fg">
+          #{match.match_id}
+        </span>
+        <span className="chip">
+          {minutes}:{seconds}
+        </span>
+      </div>
+      <TeamRow side="Radiant" heroIds={match.radiant_team} won={radiantWon} />
+      <TeamRow side="Dire" heroIds={match.dire_team} won={!radiantWon} />
+    </Link>
   );
 };
 

@@ -24,7 +24,7 @@ const COLORS: Record<string, string> = {
 const CustomTooltip = (props) => {
   if (props && props.payload.length > 0) {
     return (
-      <div className="p-2 bg-black/40">
+      <div className="rounded-lg border border-line bg-surface/95 px-3 py-2 text-xs shadow-card">
         <p className="label">{`${props?.label}`}</p>
         <p className="desc capitalize">
           {props?.name.replaceAll("_", " ")}:{" "}
@@ -48,8 +48,11 @@ const HeroBenchmarksItem = ({
   result: HeroBenchmarksItemProps[];
 }) => {
   return (
-    <div>
-      <ResponsiveContainer width="100%" height={250}>
+    <div className="card p-3 pt-4">
+      <div className="mb-2 px-1 text-xxs font-semibold uppercase tracking-wider text-muted">
+        {name.replaceAll("_", " ")}
+      </div>
+      <ResponsiveContainer width="100%" height={220}>
         <AreaChart width={400} height={250} data={result} id={name}>
           <defs>
             <linearGradient id={`${name}-UV`} x1="0" y1="0" x2="0" y2="1">
@@ -65,9 +68,9 @@ const HeroBenchmarksItem = ({
               />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#f5f5f533" />
-          <XAxis dataKey={(data) => data.percentile * 100 + "%"} />
-          <YAxis dataKey="value" />
+          <CartesianGrid stroke="rgb(39 48 64)" strokeDasharray="3 3" />
+          <XAxis dataKey={(data) => data.percentile * 100 + "%"} tick={{ fill: "rgb(156 165 182)", fontSize: 11 }} stroke="rgb(39 48 64)" />
+          <YAxis dataKey="value" tick={{ fill: "rgb(156 165 182)", fontSize: 11 }} stroke="rgb(39 48 64)" />
           <Tooltip
             content={
               <CustomTooltip
@@ -87,9 +90,6 @@ const HeroBenchmarksItem = ({
           />
         </AreaChart>
       </ResponsiveContainer>
-      <div className="py-1 text-gray-400 text-right uppercase text-xls">
-        {name.replaceAll("_", " ")}
-      </div>
     </div>
   );
 };

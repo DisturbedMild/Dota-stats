@@ -14,7 +14,7 @@ const HeroItemsList = ({ itemsList }: HeroItemsListProps) => {
 
   if (!items) {
     console.error("Items context is undefined or null");
-    return <p>Something went wrong with items...</p>;
+    return <p className="text-sm text-muted">Items are unavailable right now.</p>;
   }
 
   for (const itemKey in itemsList) {
@@ -28,7 +28,7 @@ const HeroItemsList = ({ itemsList }: HeroItemsListProps) => {
   }
 
   return (
-    <div className="flex flex-wrap gap-1 h-fit items-start mt-4">
+    <div className="flex flex-wrap items-start gap-1.5">
       {currentItems.map((item) => (
         <GameItem key={item.id} item={item} withPopup={true} />
       ))}

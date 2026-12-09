@@ -14,7 +14,7 @@ const MatchResultInfo = () => {
 
   return (
     <div className="flex gap-4 justify-center">
-      <div className="text-8xl text-success">{radiant_score}</div>
+      <div className="text-8xl text-win">{radiant_score}</div>
       <div className="flex flex-col items-center gap-2">
         <span className="uppercase text-xs">{formattedGameMod}</span>
         <span className="uppercase text-3xl">
@@ -29,7 +29,7 @@ const MatchResultInfo = () => {
               : daysGone + " days ago"}
         </span>
       </div>
-      <div className="text-8xl text-error">{dire_score}</div>
+      <div className="text-8xl text-loss">{dire_score}</div>
     </div>
   );
 };

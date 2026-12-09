@@ -9,8 +9,8 @@ const MatchResultTeam = () => {
       <span
         className={`flex gap-2 items-center w-max p-2 rounded border text-2xl ${
           radiant_win
-            ? "text-success bg-success/10 border-success/40"
-            : "text-error bg-error/10 border-error/40"
+            ? "text-win bg-win/10 border-win/40"
+            : "text-loss bg-loss/10 border-loss/40"
         }`}
       >
         <Image

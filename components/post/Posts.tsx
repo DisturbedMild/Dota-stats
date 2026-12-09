@@ -1,9 +1,6 @@
-import { Suspense } from "react";
-import Link from "next/link";
-
 import { fetchSteamNews } from "@/common/api/server";
 import { PostItem } from "@/components/post/PostItem";
-import { Skeleton } from "@/components/ui/loaders/Skeleton";
+import ErrorState from "@/components/ui/feedback/ErrorState";
 import { Post } from "@/types/index";
 
 async function Posts() {
@@ -12,26 +9,21 @@ async function Posts() {
     return null;
   });
 
-  if (!posts) {
-    return (
-      <p className="mt-2 px-2 py-2 text-white">
-        News are unavailable right now. Please try again later.
-      </p>
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-6 mt-2 px-2 py-2 w-full text-white">
-      <div className="flex justify-between">
-        <h1 className="text-2xl">Recent News:</h1>
-        <Link href="posts">All posts --- </Link>
-      </div>
-      {posts.map((item: Post) => (
-        <Suspense key={item.gid} fallback={<Skeleton />}>
-          <PostItem item={item} />
-        </Suspense>
-      ))}
-    </div>
+    <section aria-labelledby="news-heading">
+      <h2 id="news-heading" className="mb-3 font-display text-lg font-semibold">
+        Latest Dota 2 news
+      </h2>
+      {posts ? (
+        <ul className="flex flex-col gap-4">
+          {posts.map((item: Post) => (
+            <PostItem key={item.gid} item={item} />
+          ))}
+        </ul>
+      ) : (
+        <ErrorState message="News from Steam is unavailable right now." />
+      )}
+    </section>
   );
 }
 

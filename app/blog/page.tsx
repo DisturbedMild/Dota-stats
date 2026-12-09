@@ -1,7 +1,6 @@
-// interface Props {}
+import { redirect } from "next/navigation";
 
-const BlogPage = () => {
-  return <h1>Blog Page</h1>;
-};
+/** News lives on the home page for now. */
+const NewsPage = () => redirect("/");
 
-export default BlogPage;
+export default NewsPage;
