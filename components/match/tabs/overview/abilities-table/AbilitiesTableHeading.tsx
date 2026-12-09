@@ -1,6 +1,6 @@
 const AbilitiesTableHeading = () => {
   return (
-    <thead className="px-6 py-2 text-white text-xls uppercase bg-gradient-to-r from-secondary to-teal">
+    <thead className="px-6 py-2 text-white text-xls uppercase table-head">
     <tr className="h-10">
       <th scope="col" className="rounded-tl-lg">Player</th>
       <th scope="col">1</th>

@@ -1,20 +1,16 @@
 "use client";
 
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import Image, { ImageLoaderProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
-import { calculatedTimeFromLastMatch } from "@/common/utils/calucateTime";
-import getNumberWithOrdinal from "@/common/utils/getNumberWithOrdinal";
+import { formatDaysAgo } from "@/common/utils/calucateTime";
+import { cn } from "@/common/utils/cn";
+import { passthroughLoader } from "@/common/utils/images";
 import { Team } from "@/types/teams/teams";
 
 interface TeamsTableItemProps extends Team {
   rank: number;
 }
-
-const imageLoader = ({ src }: ImageLoaderProps) => {
-  return src;
-};
 
 const TeamsTableItem = ({
   team_id,
@@ -26,46 +22,46 @@ const TeamsTableItem = ({
   tag,
   logo_url,
   rank,
-}: TeamsTableItemProps) => {
-  const ratingWithOrdinal = getNumberWithOrdinal(rank);
-  const lastMatchTime = calculatedTimeFromLastMatch(last_match_time);
-  return (
-    <div className="flex items-center px-6 py-2 border border-gray-200/10">
-      <div className="w-2/12">{ratingWithOrdinal}</div>
-      <div className="w-4/12 flex gap-2">
-        <div className="flex justify-center w-[70px]">
-          {logo_url && (
-            <Image
-              className="w-auto h-10"
-              src={logo_url}
-              width={60}
-              height={40}
-              loader={imageLoader}
-              alt={tag}
-            />
-          )}
-        </div>
-        <div className="flex flex-col">
-          <Link
-            href={`/teams/${team_id}`}
-            className="text-xxs text-light-blue transition-all hover:text-cyan-500"
-          >
-            {name ? name : tag}
-            <ArrowRightIcon />
-          </Link>
-          <div className="text-neutral-500 text-xxs">
-            {lastMatchTime === "0"
-              ? "Today"
-              : lastMatchTime === "1"
-                ? lastMatchTime + " day ago"
-                : lastMatchTime + " days ago"}
-          </div>
-        </div>
-      </div>
-      <div className="w-2/12 text-center">{rating.toFixed(0)}</div>
-      <div className="w-2/12 text-center">{wins}</div>
-      <div className="w-2/12 text-center">{losses}</div>
-    </div>
-  );
-};
+}: TeamsTableItemProps) => (
+  <Link
+    href={`/teams/${team_id}`}
+    className="table-row group grid grid-cols-[3rem_minmax(0,1fr)_4.5rem] items-center gap-3 px-4 py-2.5 text-sm sm:grid-cols-[3.5rem_minmax(0,1fr)_5rem_4rem_4rem]"
+  >
+    <span
+      className={cn(
+        "font-display text-lg font-bold tabular-nums",
+        rank <= 3 ? "text-gold" : "text-subtle",
+      )}
+    >
+      {rank}
+    </span>
+    <span className="flex min-w-0 items-center gap-3">
+      <span className="flex h-9 w-12 shrink-0 items-center justify-center">
+        {logo_url ? (
+          <Image
+            className="max-h-9 w-auto object-contain"
+            src={logo_url}
+            width={48}
+            height={36}
+            loader={passthroughLoader}
+            unoptimized
+            alt=""
+          />
+        ) : (
+          <span className="h-9 w-9 rounded bg-elevated" />
+        )}
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate font-medium text-fg transition-colors group-hover:text-brand-strong">
+          {name || tag}
+        </span>
+        <span className="block text-xs text-subtle">{formatDaysAgo(last_match_time)}</span>
+      </span>
+    </span>
+    <span className="text-right font-semibold tabular-nums">{rating.toFixed(0)}</span>
+    <span className="hidden text-right tabular-nums text-win sm:block">{wins}</span>
+    <span className="hidden text-right tabular-nums text-loss sm:block">{losses}</span>
+  </Link>
+);
+
 export default TeamsTableItem;

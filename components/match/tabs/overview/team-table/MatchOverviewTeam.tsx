@@ -14,7 +14,7 @@ const MatchOverviewTeam = ({team}: MatchOverviewTeamProps) => {
     <>
       {team.map((player: PlayerInfo) => {
         return (
-          <tr key={player.account_id} className="h-16 border border-secondary hover:bg-neutral-500/20">
+          <tr key={player.account_id} className="h-16 border border-line/60 hover:bg-hover/50">
             <td className="w-[210px] h-20 text-center">
               {player.heroName ? (
                 <ShortHeroDesc
@@ -27,9 +27,9 @@ const MatchOverviewTeam = ({team}: MatchOverviewTeamProps) => {
             <td className="text-center h-20 w-[40px] text-xls">
               <span className="p-2 border-2  border-transparent rounded-full">{player.level}</span>
             </td>
-            <td className="text-center h-20 w-[40px] text-xls text-green">{player.kills}</td>
-            <td className="text-center h-20 w-[40px] text-xls text-error">{player.deaths}</td>
-            <td className="text-center h-20 w-[40px] text-xls text-teal">{player.assists}</td>
+            <td className="text-center h-20 w-[40px] text-xls text-win">{player.kills}</td>
+            <td className="text-center h-20 w-[40px] text-xls text-loss">{player.deaths}</td>
+            <td className="text-center h-20 w-[40px] text-xls text-brand">{player.assists}</td>
             <td className="text-center h-20 w-[80px] text-xls">{player.last_hits}/{player.denies}</td>
             <td className="text-center h-20 w-[40px] text-xls text-amber-400">{player.net_worth}</td>
             <td className="text-center h-20 w-[80px] text-xls">{player.gold_per_min}/{player.xp_per_min}</td>

@@ -38,19 +38,19 @@ const HeroMatchesItem = ({ match }: HeroMatchesItemProps) => {
   );
 
   return (
-    <div className="flex items-center px-6 py-2 border-t border-b border-gray-200/10">
+    <div className="table-row flex min-w-[640px] items-center px-4 py-2.5 text-sm">
       <div className="w-3/12 text-xls">{match.account_id}</div>
-      <div className="flex flex-col w-2/12 text-ice">
+      <div className="flex flex-col w-2/12 text-muted">
         <span className="text-xls">
           {matchDuration.minutes}:{matchDuration.seconds}
         </span>
         <span className="text-xs ">{match.radiant ? "Radiant" : "Dire"}</span>
       </div>
       <div className="flex flex-col w-4/12 text-xls">
-        <span className={match.radiant_win ? "text-success" : "text-error"}>
+        <span className={match.radiant_win ? "text-win" : "text-loss"}>
           {match.radiant_win ? "Win Match" : "Lost Match"}
         </span>
-        <span className="text-[#ffffff99] text-xs">{match.league_name}</span>
+        <span className="text-muted text-xs">{match.league_name}</span>
       </div>
       <div className="w-3/12 text-xls">
         <div className="flex">
@@ -60,15 +60,15 @@ const HeroMatchesItem = ({ match }: HeroMatchesItemProps) => {
         </div>
         <div className="w-full flex mt-2">
           <span
-            className={`inline-block h-1 bg-success`}
+            className={`inline-block h-1 bg-win`}
             style={{ width: `${KDAPercentages.killsPercentage}%` }}
           ></span>
           <span
-            className={`inline-block h-1 bg-error`}
+            className={`inline-block h-1 bg-loss`}
             style={{ width: `${KDAPercentages.deathsPercentage}%` }}
           ></span>
           <span
-            className={`inline-block h-1 bg-[#ffffff99]`}
+            className={`inline-block h-1 bg-muted`}
             style={{ width: `${KDAPercentages.assistsPercentage}%` }}
           ></span>
         </div>

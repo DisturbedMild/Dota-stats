@@ -1,10 +1,10 @@
 "use client";
 
-import { Skeleton } from "@mui/material";
-
 import { usePlayersHeroRanking } from "@/common/api";
 import { HeroDetailsTabList } from "@/components/hero/detail-nav/HeroDetailsTabList";
 import HeroRanking from "@/components/hero/ranking/HeroRanking";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 const HeroRankingTab = ({ currentHero }: HeroDetailsTabList) => {
   const {
@@ -14,8 +14,8 @@ const HeroRankingTab = ({ currentHero }: HeroDetailsTabList) => {
   } = usePlayersHeroRanking(currentHero.id);
 
   if (isLoading)
-    return <Skeleton variant="rectangular" width="100%" height="400px" />;
-  if (error) return <p>Something went wrong, try again later...</p>;
+    return <SkeletonTable rows={10} />;
+  if (error) return <ErrorState />;
 
   return <HeroRanking rankings={playersHeroRanking.rankings} />;
 };

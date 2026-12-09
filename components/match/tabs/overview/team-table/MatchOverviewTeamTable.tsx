@@ -4,8 +4,8 @@ import {PlayerInfo} from "@/components/match/tabs/overview/team-table/MatchOverv
 const MatchOverviewTeamTable = ({team}: {team: PlayerInfo[]}) => {
   return (
     <div className="mb-6">
-      <table className="w-full border border-main/40 rounded">
-        <thead className="px-6 py-2 text-white text-xls uppercase bg-gradient-to-r from-secondary to-teal">
+      <table className="w-full border border-line rounded">
+        <thead className="px-6 py-2 text-white text-xls uppercase table-head">
         <tr>
           <th scope="col" className="px-6 py-3 w-[210px] rounded-tl-lg">Player</th>
           <th scope="col" className="px-6 py-3 w-[40px]">LVL</th>

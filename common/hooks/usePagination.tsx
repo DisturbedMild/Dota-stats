@@ -22,7 +22,7 @@ export const usePagination = ({
   pageSize,
   siblingCount = 1,
   currentPage,
-}: UsePaginationProps): any[] => {
+}: UsePaginationProps): (number | string)[] => {
   const paginationRange = useMemo(() => {
     const totalPageCount = Math.ceil(totalCount / pageSize);
 

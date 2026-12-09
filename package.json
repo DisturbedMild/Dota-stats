@@ -11,20 +11,14 @@
     "lint": "npm run eslint && npm run check-types"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^9.6.0",
-    "@mui/material": "^9.6.0",
     "@tanstack/react-query": "^5.108.7",
-    "@types/uuid": "^10.0.0",
     "dotaconstants": "^10.9.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-tooltip": "^6.0.13",
     "recharts": "^2.15.4",
-    "server-only": "^0.0.1",
-    "uuid": "^9.0.1"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "^5.108.7",

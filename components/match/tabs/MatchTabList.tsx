@@ -5,7 +5,7 @@ import TabList from "@/components/ui/tablist/TabList";
 const MatchTabList = () => {
 
   return (
-    <TabList activeTabIndex={0} className="mt-20 mb-10 border-b border-white/30 overflow-x-scroll	">
+    <TabList activeTabIndex={0} className="mt-10">
       <TabItem label="overview">
         <MatchOverviewTab />
       </TabItem>

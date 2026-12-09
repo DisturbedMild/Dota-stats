@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useMemo } from "react";
 import Image from "next/image";
-import { v4 as uuidv4 } from "uuid";
 
 import TalentItem from "@/components/hero/abilities/TalentItem";
 import { Talent } from "@/types/index";
@@ -15,18 +14,14 @@ type TalentLevel = Pick<Talent, "talentLevel">;
 
 const TalentCircle = ({ talentLevel }: TalentLevel) => {
   return (
-    <div className="p-1 rounded-full basis-[30px] h-[30px] flex items-center justify-center bg-black/40 shadow-center shadow-amber-300 text-amber-300">
+    <div className="p-1 rounded-full basis-[30px] h-[30px] flex items-center justify-center bg-base/60 shadow-center shadow-gold text-gold">
       {talentLevel}
     </div>
   );
 };
 
 const TalentsPopup = ({ talents }: TalentsPopupProps) => {
-  const [updatedTalentsList, setUpdatedTalentsList] = useState<Talent[] | null>(
-    null,
-  );
-
-  const addLevelsToArray = useCallback(() => {
+  const updatedTalentsList = useMemo(() => {
     if (!talents) return null;
     let talentLevel = 10;
     let level = 0;
@@ -46,13 +41,8 @@ const TalentsPopup = ({ talents }: TalentsPopupProps) => {
     return updatedTalentsArray;
   }, [talents]);
 
-  useEffect(() => {
-    const talentsWithLevels = addLevelsToArray();
-    setUpdatedTalentsList(talentsWithLevels);
-  }, [addLevelsToArray]);
-
   return (
-    <div className="absolute -bottom-20 right-14 flex items-center p-1 w-[440px] cursor-pointer z-10 border border-gray-900 bg-slate-800">
+    <div className="absolute -bottom-20 right-14 flex items-center p-1 w-[440px] rounded-lg shadow-card cursor-pointer z-30 border border-line bg-surface">
       <Image
         src={"/icons/talent_tree.svg"}
         width={150}
@@ -60,14 +50,15 @@ const TalentsPopup = ({ talents }: TalentsPopupProps) => {
         alt="Talent Tree"
         className="absolute z-1 w-full h-full opacity-10"
       />
-      <div className="w-full z-2 flex flex-wrap justify-center gap-x-2 gap-y-4 items-center text-center text-white">
+      <div className="w-full z-2 flex flex-wrap justify-center gap-x-2 gap-y-4 items-center text-center text-fg">
         {updatedTalentsList &&
-          updatedTalentsList.map((talent: Talent) => {
-            const id = uuidv4();
+          updatedTalentsList.map((talent: Talent, index) => {
+            const id = `${index}-${talent.talentLevel ?? talent.desc}`;
             if (talent.talentLevel) {
               return <TalentCircle key={id} talentLevel={talent.talentLevel} />;
             }
             if (talent.desc) return <TalentItem key={id} desc={talent.desc} />;
+            return null;
           })}
       </div>
     </div>

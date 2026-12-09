@@ -1,22 +1,20 @@
 "use client";
 
-import Image from "next/image";
+import HeroImage from "@/components/ui/media/HeroImage";
 
 interface HeroProfilePortraitProps {
+  /** Internal hero name, e.g. npc_dota_hero_axe */
   hero: string;
   name: string | null;
 }
 
-const HeroProfilePortrait = ({ hero, name }: HeroProfilePortraitProps) => {
-  return (
-    <Image
-      className="rounded-xl"
-      src={`/heroes/${hero?.replaceAll(" ", "_").toLocaleLowerCase()}.png`}
-      alt={name ? name : "Hero Picture"}
-      width={256}
-      height={144}
-    />
-  );
-};
+const HeroProfilePortrait = ({ hero, name }: HeroProfilePortraitProps) => (
+  <HeroImage
+    name={hero}
+    localizedName={name ?? undefined}
+    priority
+    className="aspect-[16/9] h-auto w-full rounded-xl border border-line/70 object-cover shadow-card"
+  />
+);
 
 export default HeroProfilePortrait;

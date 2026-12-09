@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
-import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
 import { DOTS, usePagination } from "@/common/hooks/usePagination";
+import { cn } from "@/common/utils/cn";
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/ui/icons";
 
 type PaginationProps = {
   onPageChange: (page: number) => void;
@@ -45,53 +45,54 @@ const Pagination = (props: PaginationProps) => {
 
   const lastPage = paginationRange[paginationRange.length - 1];
 
+  const pageButton =
+    "inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-sm transition-colors";
+
   return (
-    <div className="mb-2">
-      {/* Left navigation arrow */}
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-1 py-3">
       <button
-        className="px-3"
+        type="button"
+        className={cn(pageButton, "text-muted hover:bg-hover hover:text-fg disabled:opacity-40 disabled:hover:bg-transparent")}
         disabled={currentPage === 1}
         onClick={onPrevious}
+        aria-label="Previous page"
       >
-        <ArrowCircleLeftIcon
-          style={{ fill: `${currentPage === 1 ? "grey" : ""}` }}
-        />
+        <ChevronLeftIcon />
       </button>
 
-      {paginationRange?.map((pageNumber, index) => {
-        // If the pageItem is a DOT, render the DOTS unicode character
-        if (pageNumber === DOTS) {
-          return (
-            <button key={index} className="px-2 py-1">
-              &#8230;
-            </button>
-          );
-        }
-
-        // Render our Page Pills
-        return (
+      {paginationRange?.map((pageNumber, index) =>
+        pageNumber === DOTS ? (
+          <span key={`dots-${index}`} className={cn(pageButton, "text-subtle")}>
+            &#8230;
+          </span>
+        ) : (
           <button
-            key={index}
-            className={
+            type="button"
+            key={pageNumber}
+            aria-current={pageNumber === currentPage ? "page" : undefined}
+            className={cn(
+              pageButton,
               pageNumber === currentPage
-                ? "px-3 py-1 bg-secondary transition-all rounded "
-                : "px-2 py-1"
-            }
-            onClick={() => onPageChange(pageNumber)}
+                ? "bg-brand font-semibold text-white"
+                : "text-muted hover:bg-hover hover:text-fg",
+            )}
+            onClick={() => onPageChange(Number(pageNumber))}
           >
             {pageNumber}
           </button>
-        );
-      })}
-      {/*  Right Navigation arrow */}
-      <button disabled={currentPage === lastPage} onClick={onNext}>
-        <div className={`px-3`}>
-          <ArrowCircleRightIcon
-            style={{ fill: `${currentPage === lastPage ? "grey" : ""}` }}
-          />
-        </div>
+        ),
+      )}
+
+      <button
+        type="button"
+        className={cn(pageButton, "text-muted hover:bg-hover hover:text-fg disabled:opacity-40 disabled:hover:bg-transparent")}
+        disabled={currentPage === lastPage}
+        onClick={onNext}
+        aria-label="Next page"
+      >
+        <ChevronRightIcon />
       </button>
-    </div>
+    </nav>
   );
 };
 

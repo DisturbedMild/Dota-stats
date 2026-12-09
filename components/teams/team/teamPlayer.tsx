@@ -1,24 +1,15 @@
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import Link from "next/link";
-
 import { ITeamPlayer } from "@/common/types";
+import { cn } from "@/common/utils/cn";
 
 const TeamPlayer = ({ name, wins, games_played }: ITeamPlayer) => {
+  const winrate = games_played ? (wins * 100) / games_played : 0;
   return (
-    <div className="flex px-6 py-2 border border-gray-200/10 rounded-t text-xls text-[#ffffff99]">
-      <div className="w-4/12">
-        <Link
-          href={``}
-          className="text-xl text-light-blue transition-all hover:text-cyan-500"
-        >
-          {name}
-          <ArrowRightIcon />
-        </Link>
-      </div>
-      <div className="w-4/12 text-center">{wins}</div>
-      <div className="w-4/12 text-center">
-        {((wins * 100) / games_played).toFixed(1)}
-      </div>
+    <div className="table-row grid grid-cols-[minmax(0,1fr)_4rem_4.5rem] items-center gap-3 px-4 py-2.5 text-sm">
+      <span className="truncate font-medium text-fg">{name || "Unknown"}</span>
+      <span className="text-right tabular-nums text-muted">{games_played}</span>
+      <span className={cn("text-right font-semibold tabular-nums", winrate >= 50 ? "text-win" : "text-loss")}>
+        {winrate.toFixed(1)}%
+      </span>
     </div>
   );
 };

@@ -1,7 +1,7 @@
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import Link from "next/link";
 
 import PlayerHeroFacet from "@/components/match/tabs/overview/facet/PlayerHeroFacet";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import {HeroFacet} from "@/types/index";
 
 interface ShortHeroDescProps {
@@ -17,7 +17,7 @@ const ShortHeroDesc = ({heroName, facet, personaname, rank_tier}: ShortHeroDescP
       {facet !== null ? <PlayerHeroFacet facet={facet} heroName={heroName}/> : null}
       <div className="flex flex-col text-xls text-left">
         <Link href={"/players/player.account_id"}
-              className="flex items-center text-xls text-light-blue truncate transition-all hover:text-cyan-500"><span>{personaname}</span>
+              className="flex items-center text-xls text-link truncate transition-all hover:text-fg"><span>{personaname}</span>
           <ArrowRightIcon style={{width: "20px", height: "20px"}}/></Link>
         <span className="text-xls text-neutral-500">{rank_tier === 80 ? "Immortal" : "Rank: unknown"}</span>
       </div>

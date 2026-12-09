@@ -1,13 +1,15 @@
 "use client";
 
-import {useCallback, useEffect, useState} from "react";
+import {useMemo} from "react";
 import Image from "next/image";
 
 import {useAbilities, useHeroAbilities} from "@/common/api";
+import { heroImageUrl, steamLoader } from "@/common/utils/images";
 import Abilities from "@/components/hero/abilities/Abilities";
 import Attributes from "@/components/hero/abilities/Attributes";
 import HeroProfilePortrait from "@/components/hero/profile/HeroProfilePortrait";
 import HeroShortDescription from "@/components/hero/profile/HeroShortDescription";
+import { Skeleton } from "@/components/ui/loaders/Skeleton";
 import {Ability, HeroStats, ShortAbilitiesDesc, Talent} from "@/types/index";
 
 interface HeroProfileProps {
@@ -46,8 +48,7 @@ const updateHeroTalentsArray = (talents: Talents[], data: Ability[]) => {
 const updateHeroAbilities = (abilities: string[], data: Record<string, Ability>): Ability[] => {
   const newAbilitiesArray: Ability[] = [];
   abilities.forEach((ability) => {
-    // @ts-ignore
-    const newAbility: Ability = findHeroByKey(data, ability);
+    const newAbility = findHeroByKey(data, ability) as Ability | undefined;
     if (newAbility) newAbilitiesArray.push(newAbility);
   });
 
@@ -55,79 +56,59 @@ const updateHeroAbilities = (abilities: string[], data: Record<string, Ability>)
 };
 
 const HeroProfile = ({currentHero}: HeroProfileProps) => {
-  const [currentHeroAbilities, setCurrentHeroAbilities] = useState<Ability[] | []>([]);
-  const [currentHeroTalents, setCurrentHeroTalents] = useState<Talent[] | []>(
-    [],
-  );
-
   const {isLoading: isHeroAbilitiesLoading, data: heroAbilitiesData} =
     useHeroAbilities();
   const {data: abilitiesData} = useAbilities();
 
-  const getUpdatedHeroTalents = useCallback(() => {
-    if (!heroAbilitiesData || !abilitiesData || !currentHero)
-      return heroAbilitiesData;
-    const hero = findHeroByKey(heroAbilitiesData, currentHero.name);
-    const currentHeroTalents = hero?.talents;
-    if (currentHeroTalents) {
-      const updatedHeroTalents = updateHeroTalentsArray(
-        currentHeroTalents,
-        abilitiesData,
-      );
-      setCurrentHeroTalents(updatedHeroTalents);
-    }
-  }, [heroAbilitiesData, abilitiesData, currentHero]);
+  const currentHeroTalents = useMemo<Talent[]>(() => {
+    if (!heroAbilitiesData || !abilitiesData) return [];
+    const talents = findHeroByKey(heroAbilitiesData, currentHero.name)?.talents;
+    return talents ? updateHeroTalentsArray(talents, abilitiesData) : [];
+  }, [heroAbilitiesData, abilitiesData, currentHero.name]);
 
-  const getUpdatedHeroAbilities = useCallback(() => {
-    if (!heroAbilitiesData || !abilitiesData || !currentHero)
-      return heroAbilitiesData;
-    // @ts-ignore
-    const hero: ShortAbilitiesDesc = findHeroByKey(heroAbilitiesData, currentHero.name);
-    if (currentHeroAbilities) {
-      const updatedHeroAbilities = updateHeroAbilities(
-        hero.abilities,
-        abilitiesData,
-      );
-      setCurrentHeroAbilities(updatedHeroAbilities);
-    }
-  }, [heroAbilitiesData, abilitiesData, currentHero]);
+  const currentHeroAbilities = useMemo<Ability[]>(() => {
+    if (!heroAbilitiesData || !abilitiesData) return [];
+    const hero = findHeroByKey(heroAbilitiesData, currentHero.name) as
+      | ShortAbilitiesDesc
+      | undefined;
+    return hero ? updateHeroAbilities(hero.abilities, abilitiesData) : [];
+  }, [heroAbilitiesData, abilitiesData, currentHero.name]);
 
-  useEffect(() => {
-    getUpdatedHeroAbilities();
-    getUpdatedHeroTalents();
-  }, [getUpdatedHeroTalents, getUpdatedHeroAbilities]);
-
-  if (isHeroAbilitiesLoading) return <p>Loading....</p>;
+  const heroName = currentHero.name as string;
 
   return (
-    <div className="relative w-full rounded-lg bg-black/90">
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
+    <div className="card relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0">
         <Image
-          className="absolute opacity-35 bg-no-repeat blur-xl object-cover w-[125%] h-[125%]"
-          src={`/heroes/${currentHero.localized_name
-            ?.replaceAll(" ", "_")
-            .toLocaleLowerCase()}.png`}
-          alt="Background hero image"
+          className="h-full w-full scale-125 object-cover opacity-30 blur-2xl"
+          src={heroImageUrl(heroName)}
+          loader={steamLoader}
+          alt=""
           width={256}
           height={144}
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-base/80 via-base/50 to-base/80" />
       </div>
-      <div className="flex items-start px-10 py-14 relative z-10 gap-5">
-        <div className="w-2/12">
-          <HeroProfilePortrait
-            hero={currentHero.localized_name}
-            name={currentHero.localized_name}
-          />
+      <div className="relative z-10 grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,240px)_minmax(0,1fr)_minmax(0,1.3fr)] lg:items-start">
+        <div className="max-w-xs">
+          <HeroProfilePortrait hero={heroName} name={currentHero.localized_name} />
         </div>
-        <HeroShortDescription currentHero={currentHero}/>
-        <div className="flex flex-col gap-4 w-6/12">
-          <Attributes currentHero={currentHero}/>
-          {isHeroAbilitiesLoading && <p>Loading....</p>}
-          {currentHeroAbilities.length > 0 && (
-            <Abilities
-              talents={currentHeroTalents}
-              currentHeroAbilitiesInfo={currentHeroAbilities}
-            />
+        <HeroShortDescription currentHero={currentHero} />
+        <div className="flex flex-col gap-4">
+          <Attributes currentHero={currentHero} />
+          {isHeroAbilitiesLoading ? (
+            <div className="flex flex-wrap gap-2">
+              {Array.from({ length: 6 }, (_, i) => (
+                <Skeleton key={i} className="h-14 w-14" />
+              ))}
+            </div>
+          ) : (
+            currentHeroAbilities.length > 0 && (
+              <Abilities
+                talents={currentHeroTalents}
+                currentHeroAbilitiesInfo={currentHeroAbilities}
+              />
+            )
           )}
         </div>
       </div>
