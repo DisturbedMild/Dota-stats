@@ -1,4 +1,4 @@
-import chatWheelData from "dotaconstants/build/chat_wheel.json";
+import chatWheelData from "@dota-constants/chat_wheel.json";
 
 import { TEAM_COLORS } from "../shared/colors";
 import { formatGameTime } from "../shared/format";

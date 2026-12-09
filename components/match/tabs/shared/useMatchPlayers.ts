@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import heroesData from "dotaconstants/build/heroes.json";
+import heroesData from "@dota-constants/heroes.json";
 
 import { useMatch } from "@/common/context/match-context";
 import { Hero } from "@/types/index";

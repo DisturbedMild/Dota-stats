@@ -1,5 +1,5 @@
-import abilitiesData from "dotaconstants/build/abilities.json";
-import itemsData from "dotaconstants/build/items.json";
+import abilitiesData from "@dota-constants/abilities.json";
+import itemsData from "@dota-constants/items.json";
 
 const abilities = abilitiesData as unknown as Record<string, { dname?: string }>;
 const items = itemsData as unknown as Record<string, { dname?: string; img?: string; id?: number }>;
