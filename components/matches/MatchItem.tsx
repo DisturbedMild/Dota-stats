@@ -26,9 +26,10 @@ const TeamRow = ({
       {won && <span className="ml-1 text-gold">★</span>}
     </span>
     <div className="grid flex-1 grid-cols-5 gap-1">
-      {heroIds.map((id) => (
+      {heroIds.map((id, index) => (
         <HeroImage
-          key={id}
+          // hero id can be 0 for unknown picks, so key by draft position
+          key={`${side}-${index}`}
           heroId={id}
           width={64}
           height={36}

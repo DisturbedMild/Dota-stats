@@ -14,7 +14,7 @@ const MatchOverviewTeam = ({team}: MatchOverviewTeamProps) => {
     <>
       {team.map((player: PlayerInfo) => {
         return (
-          <tr key={player.account_id} className="h-16 border border-line/60 hover:bg-hover/50">
+          <tr key={player.player_slot} className="h-16 border border-line/60 hover:bg-hover/50">
             <td className="w-[210px] h-20 text-center">
               {player.heroName ? (
                 <ShortHeroDesc

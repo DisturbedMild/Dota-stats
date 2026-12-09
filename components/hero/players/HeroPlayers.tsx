@@ -52,9 +52,10 @@ const HeroPlayers = ({ heroPlayers }: HeroPlayersProps) => {
             ADVANTAGE
           </div>
         </header>
-        {currentTableData.map((player) => (
+        {currentTableData.map((player, index) => (
           <HeroPlayerItem
-            key={player.account_id}
+            // anonymous players come back with account_id 0
+            key={player.account_id || `anonymous-${index}`}
             id={player.account_id}
             games={player.games_played}
             wins={player.wins}

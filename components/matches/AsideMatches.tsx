@@ -16,6 +16,16 @@ export interface MatchProps {
 
 const MATCH_COUNT = 8;
 
+const isCompleteDraft = (team: unknown) =>
+  Array.isArray(team) && team.length === 5 && team.every((id) => typeof id === "number" && id > 0);
+
+/**
+ * OpenDota lists some matches before their data is fully ingested: duration 0,
+ * missing teams, or hero id 0 in a slot. Those render as empty cards, so skip them.
+ */
+const isDisplayableMatch = (match: MatchProps) =>
+  match.duration > 0 && isCompleteDraft(match.radiant_team) && isCompleteDraft(match.dire_team);
+
 const AsideMatches = () => {
   const { isLoading, data: matches, error, refetch } = usePublicMatches();
 
@@ -37,11 +47,18 @@ const AsideMatches = () => {
       ) : error || !Array.isArray(matches) ? (
         <ErrorState message="Live matches are unavailable right now." onRetry={() => refetch()} />
       ) : (
-        <div className="space-y-3">
-          {matches.slice(0, MATCH_COUNT).map((match: MatchProps) => (
-            <MatchItem key={match.match_id} match={match} />
-          ))}
-        </div>
+        (() => {
+          const shown = matches.filter(isDisplayableMatch).slice(0, MATCH_COUNT);
+          return shown.length ? (
+            <div className="space-y-3">
+              {shown.map((match: MatchProps) => (
+                <MatchItem key={match.match_id} match={match} />
+              ))}
+            </div>
+          ) : (
+            <p className="card p-4 text-sm text-muted">No finished matches to show yet.</p>
+          );
+        })()
       )}
     </aside>
   );

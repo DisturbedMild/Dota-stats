@@ -16,8 +16,8 @@ const TeamPlayers = ({ players }: TeamPlayersProps) => {
         <span className="text-right">Games</span>
         <span className="text-right">Win %</span>
       </div>
-      {current.map((player) => (
-        <TeamPlayer key={player.account_id} {...player} />
+      {current.map((player, index) => (
+        <TeamPlayer key={player.account_id || `anonymous-${index}`} {...player} />
       ))}
       {current.length === 0 && (
         <p className="px-4 py-6 text-center text-sm text-muted">No roster data.</p>

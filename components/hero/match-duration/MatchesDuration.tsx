@@ -78,7 +78,7 @@ const MatchesDuration = ({ heroMatchesDuration }: MatchesDurationProps) => {
             <Bar background={false} dataKey="games_played">
               {newHeroMatchesDuration.map((match) => (
                 <Cell
-                  key={match.games_played}
+                  key={match.duration_bin}
                   fill={
                     (match.wins * 100) / match.games_played > 50
                       ? "rgb(74 222 128 / 0.45)"

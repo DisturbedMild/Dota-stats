@@ -76,15 +76,15 @@ const AbilitiesTableBody = ({team}: { team: FullMatchInfoPlayer[] }) => {
       const facet = hero ? getChosenHeroFacet(hero, heroAbilities, player.hero_variant) : null;
       const heroAbilitiesUpgradeOrder = getHeroAbilitiesUpgradeOrder(player.ability_upgrades_arr);
       return (
-        <tr key={`ability-${player.hero_id}`} className="h-16 border border-line/60 hover:bg-hover/50">
+        <tr key={`ability-${player.player_slot}`} className="h-16 border border-line/60 hover:bg-hover/50">
           <td scope="row" className="w-[180px]">
             {heroName && facet ? (
               <ShortHeroDesc heroName={heroName.replaceAll("'", "")} facet={facet} personaname={player.personaname}
                              rank_tier={player.rank_tier}/>
             ) : null}
           </td>
-          {heroAbilitiesUpgradeOrder && heroAbilitiesUpgradeOrder.map((ability: Ability | null) => (
-            <td key={Math.random() * 1000} className="w-10">
+          {heroAbilitiesUpgradeOrder && heroAbilitiesUpgradeOrder.map((ability: Ability | null, level) => (
+            <td key={level} className="w-10">
               {(ability && ability.img) ? (
                 <div className="flex justify-center">
                   <Image src={ability.img} alt={ability.dname} loader={imageLoader}
