@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import { APIContext } from "@/common/context/api-context";
 import AbilityPopup from "@/components/hero/abilities/AbilityPopup";
+import HoverPopover from "@/components/ui/popover/HoverPopover";
 import { Ability } from "@/types/index";
 
 const imageLoader = ({ src, width }: ImageLoaderProps) => {
@@ -20,7 +21,6 @@ const AbilityItem = ({ dname: name, img, onErrorAbility }: AbilityProps) => {
   const { abilities }: { abilities: Record<string, Ability> | null } =
     useContext(APIContext);
   const [error, setError] = useState<boolean>(false);
-  const [showPopup, setShowPopup] = useState<boolean>(false);
 
   if (!abilities) return <p>Something went wrong, try again later</p>;
 
@@ -35,10 +35,10 @@ const AbilityItem = ({ dname: name, img, onErrorAbility }: AbilityProps) => {
   const ability = getAbilityDescription();
 
   return (
-    <div
+    <HoverPopover
       className="relative bg-black"
-      onMouseEnter={() => setShowPopup(true)}
-      onMouseLeave={() => setShowPopup(false)}
+      popupClassName="w-[340px]"
+      content={ability && <AbilityPopup key={ability.dname} ability={ability} />}
     >
       <div className="relative z-1 flex justify-center flex-col items-center w-12 transition-all cursor-pointer opacity-70 hover:opacity-100 hover:scale-110 shadow-xl hover:shadow-black/40">
         {error && (
@@ -65,10 +65,7 @@ const AbilityItem = ({ dname: name, img, onErrorAbility }: AbilityProps) => {
           />
         )}
       </div>
-      {showPopup && ability && (
-        <AbilityPopup key={ability?.dname} ability={ability} />
-      )}
-    </div>
+    </HoverPopover>
   );
 };
 

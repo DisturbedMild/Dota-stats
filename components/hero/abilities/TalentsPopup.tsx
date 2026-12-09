@@ -42,7 +42,7 @@ const TalentsPopup = ({ talents }: TalentsPopupProps) => {
   }, [talents]);
 
   return (
-    <div className="absolute -bottom-20 right-14 flex items-center p-1 w-[440px] rounded-lg shadow-card cursor-pointer z-30 border border-line bg-surface">
+    <div className="relative flex items-center p-1">
       <Image
         src={"/icons/talent_tree.svg"}
         width={150}
