@@ -143,7 +143,7 @@ const HoverPopover = ({
               visibility: position ? "visible" : "hidden",
             }}
             className={cn(
-              "fixed z-[100] max-w-[calc(100vw-16px)] overflow-y-auto overscroll-contain rounded-lg border border-line bg-surface shadow-card",
+              "fixed z-[100] max-w-[calc(100vw-16px)] overflow-y-auto overflow-x-hidden overscroll-contain break-words rounded-lg border border-line bg-surface shadow-card",
               popupClassName,
             )}
           >

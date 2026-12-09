@@ -72,10 +72,9 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
           return (
             <div
               key={`${dname}_skill_${attr.header}-${i}`}
-              className="flex text-xs text-fg"
+              className="text-xs text-fg"
             >
-              <div>{attr.header}</div>
-              &nbsp;
+              {attr.header}{" "}
               {Array.isArray(attr.value) ? attr.value.join(" / ") : attr.value}
             </div>
           );
@@ -85,7 +84,7 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
             {lore}
           </div>
         )}
-        <div className="flex gap-4 mt-2 pt-2 border-t border-line">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 pt-2 border-t border-line">
           {typeof mc === "string" && (
             <div className="flex items-center gap-1 text-xs text-fg">
               <div className="bg-blue-500 w-3 h-3 rounded border-line" />

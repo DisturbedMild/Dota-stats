@@ -2,6 +2,7 @@ import type { ImageLoaderProps } from "next/image";
 import Image from "next/image";
 
 import { Item } from "@/common/types";
+import HoverPopover from "@/components/ui/popover/HoverPopover";
 
 import GameItemPopup from "./GameItemPopup";
 
@@ -22,21 +23,33 @@ const imageLoader = ({ src, width }: ImageLoaderProps) => {
 
 const GameItem = ({ item, className = "", imageClassName = "", onClick, width = 40, height = 20, withPopup = false }: ItemProps) => {
 
+  const image = (
+    <Image
+      src={item.img}
+      alt={item.dname}
+      width={width}
+      height={height}
+      loader={imageLoader}
+      className={imageClassName || undefined}
+    />
+  );
+
+  if (!withPopup) {
+    return (
+      <div className={"relative cursor-pointer " + className} onClick={onClick}>
+        {image}
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={"relative group cursor-pointer " + className}
-      onClick={onClick}
+    <HoverPopover
+      className={"relative cursor-pointer " + className}
+      popupClassName="w-72"
+      content={<GameItemPopup item={item} />}
     >
-      <Image
-        src={item.img}
-        alt={item.dname}
-        width={width}
-        height={height}
-        loader={imageLoader}
-        className={imageClassName && imageClassName}
-      />
-      {withPopup ? <GameItemPopup className="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all" item={item}/> : null}
-    </div>
+      <div onClick={onClick}>{image}</div>
+    </HoverPopover>
   );
 };
 

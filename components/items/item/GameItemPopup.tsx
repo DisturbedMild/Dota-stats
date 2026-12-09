@@ -14,8 +14,8 @@ const imageLoader = ({src, width}: ImageLoaderProps) => {
 const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
   return (
     <div
-      className={"absolute bottom-4 right-10 -translate-x-1 translate-y-2/4 w-72 rounded-lg bg-surface shadow-card cursor-pointer z-30 border border-line " + className}>
-      <div className="grid grid-cols-66-160 items-start gap-x-4 px-1.5 py-3">
+      className={"w-full " + className}>
+      <div className="grid grid-cols-[66px_minmax(0,1fr)] items-start gap-x-4 px-1.5 py-3">
         <Image
           src={item.img}
           alt={item.dname}
@@ -24,7 +24,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
           height={48}
           className="h-full border border-line"
         />
-        <div className="flex flex-col w-48">
+        <div className="flex flex-col min-w-0">
           <span className="text-xls">{item.dname.toUpperCase()}</span>
           <span className="flex items-center gap-1 text-xls text-gold">
             <Image
@@ -41,7 +41,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
       <div
         className={`flex flex-col mb-3 px-1.5 pb-1 text-xls ${
           (item.behavior || item.dmg_type || item.bkbpierce) &&
-          "border-b border-b-white"
+          "border-b border-line"
         }`}
       >
         {item.behavior && (
@@ -64,7 +64,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                   : item.dmg_type === "Magical"
                     ? "text-blue-600"
                     : "text-gold"
-              }}`}
+              }`}
             >
               {item.dmg_type}
             </span>
@@ -103,7 +103,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
             return (
               <div className="mt-2" key={ability.title}>
                 <div
-                  className="flex justify-between items-center px-2 py-1 text-xls bg-win/10">
+                  className="flex flex-wrap justify-between items-center gap-x-2 px-2 py-1 text-xls bg-win/10">
                   <span>Use: {ability.title}</span>
                   <div className="inline-flex gap-2">
                     {item.mc && (
@@ -136,7 +136,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
           return (
             <div className="my-2" key={ability.title}>
               <div
-                className="flex justify-between items-center px-2 py-1 text-xls bg-link/10">
+                className="flex flex-wrap justify-between items-center gap-x-2 px-2 py-1 text-xls bg-link/10">
                 <span>Passive: {ability.title}</span>
                 <div className="inline-flex gap-2">
                   {item.mc && (

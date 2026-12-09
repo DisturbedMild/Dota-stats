@@ -10,7 +10,7 @@ const imageLoader = ({ src, width }: ImageLoaderProps) => {
 
 const AghanimPopupDescription = ({ dname, img, attrib, desc }: Ability) => {
   return (
-    <div className="flex flex-col p-1 w-[300px] rounded-lg shadow-card cursor-pointer z-30 border border-line bg-surface">
+    <div className="flex flex-col p-1 w-full min-w-0 rounded-lg border border-line bg-surface">
       <div className="flex items-center gap-4 p-2 w-full h-10 bg-hover">
         <Image
           src={"/icons/scepter.png"}
@@ -38,10 +38,9 @@ const AghanimPopupDescription = ({ dname, img, attrib, desc }: Ability) => {
           return (
             <div
               key={`${dname}_skill_${attr.header}-${i}`}
-              className="flex text-xxs text-fg"
+              className="text-xxs text-fg"
             >
-              <div>{attr.header}</div>
-              &nbsp;
+              {attr.header}{" "}
               {Array.isArray(attr.value) ? attr.value.join(" / ") : attr.value}
             </div>
           );
