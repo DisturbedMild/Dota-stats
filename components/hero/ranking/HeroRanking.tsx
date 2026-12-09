@@ -21,7 +21,7 @@ const HeroRanking = ({ rankings }: HeroRankingProps) => {
         <div>
           {rankings.map((player: PlayerHeroRanking, index) => (
             <HeroRankingItem
-              key={player.account_id}
+              key={player.account_id || `anonymous-${index}`}
               name={player.personaname}
               avatar={player.avatar}
               score={player.score}
