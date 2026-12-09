@@ -1,3 +1,4 @@
+import { isRussianNewsItem } from "@/common/api/newsLanguage";
 import { findOpenDotaRoute } from "@/common/api/routes";
 import type { Post } from "@/types/index";
 
@@ -57,9 +58,23 @@ export async function fetchOpenDota<T = unknown>(
   return response.json() as Promise<T>;
 }
 
-/** Latest Dota 2 news from Steam, cached for 15 minutes. */
+/**
+ * How many items to request per item shown. Russian-language posts are
+ * dropped after fetching, so ask Steam for extra to still fill the list.
+ */
+const STEAM_NEWS_OVERFETCH = 4;
+const STEAM_NEWS_MAX_FETCH = 100;
+
+/**
+ * Latest Dota 2 news from Steam, without Russian-language posts, cached for
+ * 15 minutes.
+ */
 export async function fetchSteamNews(count = 10): Promise<Post[]> {
-  const url = `${STEAM_NEWS_URL}?appid=570&count=${count}`;
+  const fetchCount = Math.min(
+    count * STEAM_NEWS_OVERFETCH,
+    STEAM_NEWS_MAX_FETCH,
+  );
+  const url = `${STEAM_NEWS_URL}?appid=570&count=${fetchCount}`;
   const response = await fetch(url, {
     next: { revalidate: 15 * 60, tags: ["steam-news"] },
   });
@@ -74,5 +89,7 @@ export async function fetchSteamNews(count = 10): Promise<Post[]> {
   const { appnews } = (await response.json()) as {
     appnews: { newsitems: Post[] };
   };
-  return appnews.newsitems;
+  return appnews.newsitems
+    .filter((item) => !isRussianNewsItem(item))
+    .slice(0, count);
 }
