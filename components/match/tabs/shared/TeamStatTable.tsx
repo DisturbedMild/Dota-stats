@@ -24,9 +24,9 @@ interface TeamStatTableProps {
 const TeamStatTable = ({ side, teamName, players, columns, suffix }: TeamStatTableProps) => (
   <section className="mb-8">
     <TeamHeading side={side} name={teamName} suffix={suffix} />
-    <div className="overflow-x-auto rounded border border-main/40">
+    <div className="card overflow-x-auto">
       <table className="w-full text-xls">
-        <thead className="text-white uppercase bg-gradient-to-r from-secondary to-teal">
+        <thead className="table-head">
           <tr>
             <th scope="col" className="px-4 py-3 text-left">Player</th>
             {columns.map((column) => (
@@ -43,7 +43,7 @@ const TeamStatTable = ({ side, teamName, players, columns, suffix }: TeamStatTab
         </thead>
         <tbody>
           {players.map((player) => (
-            <tr key={player.slot} className="border-t border-secondary hover:bg-neutral-500/20">
+            <tr key={player.slot} className="table-row">
               <td className="px-4 py-2">
                 <PlayerCell player={player} />
               </td>

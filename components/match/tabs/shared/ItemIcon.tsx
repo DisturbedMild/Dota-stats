@@ -1,10 +1,9 @@
-import Image, { ImageLoaderProps } from "next/image";
+import Image from "next/image";
+
+import { itemImageUrl, steamLoader } from "@/common/utils/images";
 
 import { formatGameTime } from "./format";
 import { itemByKey } from "./names";
-
-const steamCdnLoader = ({ src, width }: ImageLoaderProps) =>
-  `https://cdn.cloudflare.steamstatic.com${src}${src.includes("?") ? "&" : "?"}w=${width}`;
 
 interface ItemIconProps {
   itemKey: string;
@@ -17,22 +16,23 @@ const ItemIcon = ({ itemKey, time, charges }: ItemIconProps) => {
   const item = itemByKey(itemKey);
   const name = item?.dname ?? itemKey;
   return (
-    <figure className="flex flex-col items-center w-11 shrink-0" title={`${name}${time !== undefined ? ` at ${formatGameTime(time)}` : ""}`}>
+    <figure
+      className="flex w-11 shrink-0 flex-col items-center"
+      title={`${name}${time !== undefined ? ` at ${formatGameTime(time)}` : ""}`}
+    >
       <div className="relative">
-        {item?.img ? (
-          <Image src={item.img} alt={name} loader={steamCdnLoader} width={44} height={32} className="rounded-sm" />
+        {item ? (
+          <Image src={itemImageUrl(itemKey)} alt={name} loader={steamLoader} width={44} height={32} className="rounded" />
         ) : (
-          <div className="flex items-center justify-center w-11 h-8 rounded-sm bg-white/10 text-xxs text-neutral-300 text-center leading-tight overflow-hidden">
+          <div className="flex h-8 w-11 items-center justify-center overflow-hidden rounded bg-elevated text-center text-xxs leading-tight text-muted">
             {name}
           </div>
         )}
         {charges && charges > 1 ? (
-          <span className="absolute bottom-0 right-0.5 text-xxs text-white drop-shadow">{charges}</span>
+          <span className="absolute bottom-0 right-0.5 text-xxs text-fg drop-shadow">{charges}</span>
         ) : null}
       </div>
-      {time !== undefined ? (
-        <figcaption className="text-xxs text-neutral-400 tabular-nums">{formatGameTime(time)}</figcaption>
-      ) : null}
+      {time !== undefined ? <figcaption className="text-xxs tabular-nums text-subtle">{formatGameTime(time)}</figcaption> : null}
     </figure>
   );
 };

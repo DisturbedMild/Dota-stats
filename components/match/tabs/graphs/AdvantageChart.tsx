@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import ChartTooltipBox from "../shared/ChartTooltip";
-import { CHART_AXIS, CHART_GRID, TEAM_COLORS } from "../shared/colors";
+import { CHART_AXIS, CHART_CURSOR, CHART_GRID, CHART_REFERENCE, CHART_SURFACE, TEAM_COLORS } from "../shared/colors";
 import { formatAxis, formatNumber } from "../shared/format";
 
 import SegmentedControl from "./SegmentedControl";
@@ -34,14 +34,14 @@ const AdvantageChart = ({ goldAdvantage, xpAdvantage, radiantName, direName }: A
   const unit = metric === "gold" ? "gold" : "XP";
 
   return (
-    <section className="mb-10">
+    <section className="card mb-8 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="text-sm font-medium text-white">Team advantage</h3>
-          <p className="text-xls text-neutral-400">
-            <span className="inline-block w-2.5 h-2.5 mr-1 rounded-sm align-middle" style={{ backgroundColor: TEAM_COLORS.radiant }} />
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-fg">Team advantage</h3>
+          <p className="text-xls text-muted">
+            <span className="inline-block w-2.5 h-2.5 mr-1 rounded-sm bg-radiant align-middle" />
             Above zero: {radiantName} ahead
-            <span className="inline-block w-2.5 h-2.5 ml-4 mr-1 rounded-sm align-middle" style={{ backgroundColor: TEAM_COLORS.dire }} />
+            <span className="inline-block w-2.5 h-2.5 ml-4 mr-1 rounded-sm bg-dire align-middle" />
             Below zero: {direName} ahead
           </p>
         </div>
@@ -77,9 +77,9 @@ const AdvantageChart = ({ goldAdvantage, xpAdvantage, radiantName, direName }: A
             minTickGap={24}
           />
           <YAxis stroke={CHART_AXIS} tick={{ fontSize: 12 }} tickFormatter={formatAxis} width={56} />
-          <ReferenceLine y={0} stroke="rgba(255,255,255,0.5)" />
+          <ReferenceLine y={0} stroke={CHART_REFERENCE} />
           <Tooltip
-            cursor={{ stroke: "rgba(255,255,255,0.4)" }}
+            cursor={{ stroke: CHART_CURSOR }}
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null;
               const value = Number(payload[0].value);
@@ -106,7 +106,7 @@ const AdvantageChart = ({ goldAdvantage, xpAdvantage, radiantName, direName }: A
             fill={`url(#fill-${gradientId})`}
             baseValue={0}
             isAnimationActive={false}
-            activeDot={{ r: 4, stroke: "#1B262C", strokeWidth: 2 }}
+            activeDot={{ r: 4, stroke: CHART_SURFACE, strokeWidth: 2 }}
           />
         </AreaChart>
       </ResponsiveContainer>

@@ -33,7 +33,7 @@ const BuildRow = ({ player }: { player: MatchPlayer }) => {
   );
 
   return (
-    <tr className="border-t border-secondary align-top">
+    <tr className="table-row align-top">
       <td className="px-4 py-3">
         <PlayerCell player={player} />
       </td>
@@ -44,7 +44,7 @@ const BuildRow = ({ player }: { player: MatchPlayer }) => {
               <ItemIcon key={`${entry.key}-${index}`} itemKey={entry.key} charges={entry.charges} />
             ))
           ) : (
-            <span className="text-neutral-500">-</span>
+            <span className="text-subtle">-</span>
           )}
         </div>
       </td>
@@ -53,7 +53,7 @@ const BuildRow = ({ player }: { player: MatchPlayer }) => {
           {build.length ? (
             build.map((entry, index) => <ItemIcon key={`${entry.key}-${index}`} itemKey={entry.key} time={entry.time} />)
           ) : (
-            <span className="text-neutral-500">-</span>
+            <span className="text-subtle">-</span>
           )}
         </div>
       </td>
@@ -64,9 +64,9 @@ const BuildRow = ({ player }: { player: MatchPlayer }) => {
 const TeamBuilds = ({ side, teamName, players }: { side: TeamSide; teamName: string; players: MatchPlayer[] }) => (
   <section className="mb-8">
     <TeamHeading side={side} name={teamName} suffix="Item builds" />
-    <div className="overflow-x-auto rounded border border-main/40">
+    <div className="card overflow-x-auto">
       <table className="w-full text-xls">
-        <thead className="text-white uppercase bg-gradient-to-r from-secondary to-teal">
+        <thead className="table-head">
           <tr>
             <th scope="col" className="px-4 py-3 text-left">Player</th>
             <th scope="col" className="px-3 py-3 text-left">Starting items</th>
@@ -90,7 +90,7 @@ const MatchItemsTab = () => {
 
   return (
     <div>
-      <p className="mb-6 text-xls text-neutral-400">
+      <p className="mb-6 text-xls text-muted">
         Purchases in order with the game time. Consumables bought after the horn and recipes are hidden.
       </p>
       <TeamBuilds side="radiant" teamName={radiantName} players={radiant} />

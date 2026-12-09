@@ -1,4 +1,3 @@
-import { TEAM_COLORS } from "../shared/colors";
 import { formatGameTime } from "../shared/format";
 import HeroAvatar from "../shared/HeroAvatar";
 import NotParsedNotice from "../shared/NotParsedNotice";
@@ -22,23 +21,24 @@ const MatchObjectivesTab = () => {
 
   return (
     <div>
-      <p className="mb-6 text-xls text-neutral-400">First blood, buildings, Roshan, Tormentors and couriers in game order.</p>
-      <ol className="relative flex flex-col gap-2 ml-2 pl-4 border-l border-white/20">
+      <p className="mb-6 text-xls text-muted">First blood, buildings, Roshan, Tormentors and couriers in game order.</p>
+      <ol className="relative flex flex-col gap-2 ml-2 pl-4 border-l border-line">
         {events.map((event, index) => (
           <li key={`${event.time}-${index}`} className="relative flex items-center gap-3 py-1.5">
             <span
-              className="absolute -left-[23px] w-3 h-3 rounded-full border-2 border-main"
-              style={{ backgroundColor: event.side ? TEAM_COLORS[event.side] : "#9ca3af" }}
+              className={`absolute -left-[23px] h-3 w-3 rounded-full border-2 border-base ${
+                event.side === "radiant" ? "bg-radiant" : event.side === "dire" ? "bg-dire" : "bg-subtle"
+              }`}
             />
-            <span className="w-14 text-right text-xs text-neutral-400 tabular-nums">{formatGameTime(event.time)}</span>
+            <span className="w-14 text-right text-xs text-muted tabular-nums">{formatGameTime(event.time)}</span>
             {event.player ? <HeroAvatar hero={event.player.hero} width={40} /> : <span className="w-10" />}
             <div className="flex flex-col">
-              <span className="text-sm text-white">
+              <span className="text-sm text-fg">
                 {event.player ? `${event.player.heroName} ` : teamName(event) ? `${teamName(event)} ` : ""}
-                <span className="text-neutral-300">{event.title.charAt(0).toLowerCase() + event.title.slice(1)}</span>
-                {event.detail ? <span className="text-neutral-400"> {event.detail}</span> : null}
+                <span className="text-muted">{event.title.charAt(0).toLowerCase() + event.title.slice(1)}</span>
+                {event.detail ? <span className="text-muted"> {event.detail}</span> : null}
               </span>
-              {event.player && teamName(event) ? <span className="text-xs text-neutral-500">{teamName(event)}</span> : null}
+              {event.player && teamName(event) ? <span className="text-xs text-subtle">{teamName(event)}</span> : null}
             </div>
           </li>
         ))}

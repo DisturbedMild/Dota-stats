@@ -7,17 +7,17 @@ import { useMatchPlayers } from "../shared/useMatchPlayers";
 import KillsMatrix from "./KillsMatrix";
 
 const TopSources = ({ sources }: { sources?: Record<string, number> | null }) => {
-  if (!sources) return <span className="text-neutral-500">-</span>;
+  if (!sources) return <span className="text-subtle">-</span>;
   const top = Object.entries(sources)
     .sort(([, a], [, b]) => b - a)
     .slice(0, 3);
-  if (top.length === 0) return <span className="text-neutral-500">-</span>;
+  if (top.length === 0) return <span className="text-subtle">-</span>;
   return (
     <ul className="flex flex-col items-start gap-0.5 text-left">
       {top.map(([key, value]) => (
         <li key={key} className="flex gap-2 w-full">
-          <span className="text-neutral-300 truncate max-w-[140px]">{inflictorName(key)}</span>
-          <span className="ml-auto tabular-nums text-white">{formatNumber(value)}</span>
+          <span className="text-muted truncate max-w-[140px]">{inflictorName(key)}</span>
+          <span className="ml-auto tabular-nums text-fg">{formatNumber(value)}</span>
         </li>
       ))}
     </ul>
@@ -25,9 +25,9 @@ const TopSources = ({ sources }: { sources?: Record<string, number> | null }) =>
 };
 
 const columns: StatColumn[] = [
-  { key: "k", label: "K", render: (p) => <span className="text-green">{p.raw.kills}</span> },
-  { key: "d", label: "D", render: (p) => <span className="text-error">{p.raw.deaths}</span> },
-  { key: "a", label: "A", render: (p) => <span className="text-teal">{p.raw.assists}</span> },
+  { key: "k", label: "K", render: (p) => <span className="text-win">{p.raw.kills}</span> },
+  { key: "d", label: "D", render: (p) => <span className="text-loss">{p.raw.deaths}</span> },
+  { key: "a", label: "A", render: (p) => <span className="text-brand">{p.raw.assists}</span> },
   { key: "hd", label: "Hero dmg", render: (p) => formatNumber(p.raw.hero_damage) },
   { key: "hh", label: "Healing", render: (p) => formatNumber(p.raw.hero_healing) },
   { key: "td", label: "Tower dmg", render: (p) => formatNumber(p.raw.tower_damage) },

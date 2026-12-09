@@ -6,7 +6,7 @@ interface SegmentedControlProps<T extends string> {
 }
 
 const SegmentedControl = <T extends string>({ label, options, value, onChange }: SegmentedControlProps<T>) => (
-  <div role="radiogroup" aria-label={label} className="inline-flex rounded border border-white/20 overflow-hidden text-xs">
+  <div role="radiogroup" aria-label={label} className="inline-flex overflow-hidden rounded-lg border border-line text-xs font-semibold">
     {options.map((option) => (
       <button
         key={option.value}
@@ -15,7 +15,7 @@ const SegmentedControl = <T extends string>({ label, options, value, onChange }:
         aria-checked={value === option.value}
         onClick={() => onChange(option.value)}
         className={`px-3 py-1.5 uppercase transition-colors ${
-          value === option.value ? "bg-secondary text-white" : "text-neutral-300 hover:bg-white/10"
+          value === option.value ? "bg-hover text-fg" : "text-muted hover:bg-elevated"
         }`}
       >
         {option.label}
