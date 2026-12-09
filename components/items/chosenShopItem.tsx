@@ -1,8 +1,8 @@
 "use client";
 
 import { useContext } from "react";
-import { ImageLoaderProps } from "next/image";
 import Image from "next/image";
+import { ImageLoaderProps } from "next/image";
 
 import { ItemsContext } from "@/common/context/items-context";
 import ChoseShopItemComponents from "@/components/items/chosenShopItemComponents";

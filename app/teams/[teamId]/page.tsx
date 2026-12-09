@@ -9,11 +9,11 @@ import TeamPlayers from "@/components/teams/team/teamPlayers";
 import TeamShortDescription from "@/components/teams/team/TeamShortDescription";
 
 const TeamPage = () => {
-  const { teamId }: { teamId: string } = useParams();
+  const { teamId } = useParams<{ teamId: string }>();
 
-  const { data: teamPlayers } = useTeamPlayers(teamId.toString());
-  const { data: teamHeroes } = useTeamHeroes(teamId.toString());
-  const { data: teamMatches } = useTeamMatches(teamId.toString());
+  const { data: teamPlayers } = useTeamPlayers(teamId);
+  const { data: teamHeroes } = useTeamHeroes(teamId);
+  const { data: teamMatches } = useTeamMatches(teamId);
 
   return (
     <section>

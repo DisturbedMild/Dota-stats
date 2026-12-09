@@ -1,7 +1,7 @@
-import abilitiesData from "dotaconstants/build/abilities.json";
-import abilitiesIdsData from "dotaconstants/build/ability_ids.json";
-import heroAbilitiesData from "dotaconstants/build/hero_abilities.json";
-import heroesData from "dotaconstants/build/heroes.json";
+import abilitiesData from "@dota-constants/abilities.json";
+import abilitiesIdsData from "@dota-constants/ability_ids.json";
+import heroAbilitiesData from "@dota-constants/hero_abilities.json";
+import heroesData from "@dota-constants/heroes.json";
 import Image, {ImageLoaderProps} from "next/image";
 
 import {Ability, FullMatchInfoPlayer, Hero, HeroFacet} from "@/common/types";

@@ -1,4 +1,4 @@
-import heroesData from "dotaconstants/build/heroes.json"
+import heroesData from "@dota-constants/heroes.json"
 import Image, {ImageLoaderProps} from "next/image";
 
 import getHero from "@/common/utils/getHero";

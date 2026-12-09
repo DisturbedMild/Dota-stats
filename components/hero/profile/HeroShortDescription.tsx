@@ -47,7 +47,7 @@ const HeroShortDescription = ({ currentHero }: HeroShortDescriptionProps) => {
       </div>
       <div
         className={`flex items-center gap-2 my-3 text-xs uppercase 
-        ${Number(winrate) === 0 ? ("text-white" ? Number(winrate) < 50 : "text-error") : "text-success"}`}
+        ${winrate === 0 ? "text-white" : winrate < 50 ? "text-error" : "text-success"}`}
       >
         Winrate:{" "}
         {winrate === 0 ? (
