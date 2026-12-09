@@ -52,7 +52,7 @@ export interface Match {
   league: unknown;
   skill: number;
   // players: Player[];
-  players: any;
+  players: unknown[];
   patch: number;
   region: number;
   all_word_counts: unknown;
@@ -142,7 +142,7 @@ export interface FullMatchInfo {
   loss: number;
   match_id: number;
   match_seq_num: number;
-  metadata: any;
+  metadata: unknown;
   objectives: MatchObjectives[];
   od_data: {
     has_api: boolean;
@@ -150,10 +150,10 @@ export interface FullMatchInfo {
     has_parsed: boolean;
   };
   league: {
-    banner: any;
+    banner: unknown;
     leagueid: number;
     name: number;
-    ticket: any;
+    ticket: unknown;
     tier: string;
   };
   patch: number;
@@ -186,7 +186,7 @@ export interface FullMatchInfo {
   series_id: number;
   series_type: number;
   start_time: number;
-  team_fights: {};
+  team_fights: unknown[];
   throw: number;
   tower_status_dire: number;
   tower_status_radiant: number;
@@ -209,10 +209,10 @@ export interface FullMatchInfoPlayer {
   backpack_2: number;
   benchmarks: Record<string, { pct: number; raw: number }>;
   buyback_count: number;
-  buyback_log: any[];
+  buyback_log: unknown[];
   camps_stacked: number;
   cluster: number;
-  connection_log: any[];
+  connection_log: unknown[];
   courier_kills: number;
   creeps_stacked: number;
   damage: Record<string, number>;
@@ -229,7 +229,7 @@ export interface FullMatchInfoPlayer {
   game_mode: number;
   gold: number;
   gold_per_min: number;
-  gold_reasons: any;
+  gold_reasons: Record<string, number>;
   gold_spent: number;
   gold_t: number[];
   healing: Record<string, number>;
@@ -279,7 +279,7 @@ export interface FullMatchInfoPlayer {
   life_state_dead: number;
   lobby_type: number;
   lose: number;
-  max_hero_hit: any;
+  max_hero_hit: unknown;
   moonshard: number;
   multi_kills: Record<string, number>;
   name: string;
