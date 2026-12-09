@@ -25,7 +25,7 @@ const TeamsTableItem = ({
 }: TeamsTableItemProps) => (
   <Link
     href={`/teams/${team_id}`}
-    className="table-row group grid grid-cols-[3rem_minmax(0,1fr)_4.5rem] items-center gap-3 px-4 py-2.5 text-sm sm:grid-cols-[3.5rem_minmax(0,1fr)_5rem_4rem_4rem]"
+    className="data-row group grid grid-cols-[3rem_minmax(0,1fr)_4.5rem] items-center gap-3 px-4 py-2.5 text-sm sm:grid-cols-[3.5rem_minmax(0,1fr)_5rem_4rem_4rem]"
   >
     <span
       className={cn(

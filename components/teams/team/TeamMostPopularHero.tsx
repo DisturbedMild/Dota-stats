@@ -9,7 +9,7 @@ const TeamMostPopularHero = ({ hero_id, localized_name, wins, games_played }: IT
   return (
     <Link
       href={`/heroes/${hero_id}`}
-      className="table-row group grid grid-cols-[minmax(0,1fr)_4rem_4.5rem] items-center gap-3 px-4 py-2 text-sm"
+      className="data-row group grid grid-cols-[minmax(0,1fr)_4rem_4.5rem] items-center gap-3 px-4 py-2 text-sm"
     >
       <span className="flex min-w-0 items-center gap-3">
         <HeroImage heroId={hero_id} localizedName={localized_name} width={48} height={27} className="rounded" />

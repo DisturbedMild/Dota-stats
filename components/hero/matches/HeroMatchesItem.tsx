@@ -38,7 +38,7 @@ const HeroMatchesItem = ({ match }: HeroMatchesItemProps) => {
   );
 
   return (
-    <div className="table-row flex min-w-[640px] items-center px-4 py-2.5 text-sm">
+    <div className="data-row flex min-w-[640px] items-center px-4 py-2.5 text-sm">
       <div className="w-3/12 text-xls">{match.account_id}</div>
       <div className="flex flex-col w-2/12 text-muted">
         <span className="text-xls">

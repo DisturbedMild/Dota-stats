@@ -33,7 +33,7 @@ const BuildRow = ({ player }: { player: MatchPlayer }) => {
   );
 
   return (
-    <tr className="table-row align-top">
+    <tr className="data-row align-top">
       <td className="px-4 py-3">
         <PlayerCell player={player} />
       </td>

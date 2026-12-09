@@ -10,7 +10,7 @@ type HeroPlayerProps = {
 
 const HeroPlayerItem = ({ id, games, wins }: HeroPlayerProps) => {
   return (
-    <div className="table-row flex min-w-[640px] items-center px-4 py-2.5 text-sm text-muted">
+    <div className="data-row flex min-w-[640px] items-center px-4 py-2.5 text-sm text-muted">
       <div className="w-6/12 font-mono text-link">{id}</div>
       <div className="w-2/12 text-center">{games}</div>
       <div className="w-2/12 text-center">

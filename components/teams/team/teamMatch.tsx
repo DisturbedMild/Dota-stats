@@ -22,7 +22,7 @@ const TeamMatch = ({
   const won = radiant === radiant_win;
 
   return (
-    <div className="table-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_5rem_5rem_minmax(0,12rem)]">
+    <div className="data-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_5rem_5rem_minmax(0,12rem)]">
       <div className="min-w-0">
         <Link href={`/matches/${match_id}`} className="link font-mono text-xs">
           #{match_id}

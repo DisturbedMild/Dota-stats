@@ -22,7 +22,7 @@ const HeroMatchupsItem = ({ id, games, wins }: HeroMatchupsItemProps) => {
   const winrate = games ? (wins * 100) / games : 0;
 
   return (
-    <div className="table-row flex min-w-[640px] items-center px-4 py-2 text-sm">
+    <div className="data-row flex min-w-[640px] items-center px-4 py-2 text-sm">
       <Link href={`/heroes/${id}`} className="group flex w-6/12 items-center gap-3">
         <HeroImage heroId={id} width={52} height={29} className="rounded" />
         <span className="truncate font-medium transition-colors group-hover:text-brand-strong">
