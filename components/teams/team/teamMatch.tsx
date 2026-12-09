@@ -1,4 +1,4 @@
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import Image, { ImageLoaderProps } from "next/image";
 import Link from "next/link";
 
@@ -30,12 +30,12 @@ const TeamMatch = ({
         ? "Won match"
         : "Lost match";
   return (
-    <div className="flex items-center px-6 py-2 border border-gray-200/10 rounded-t text-xls text-[#ffffff99]">
+    <div className="flex items-center px-6 py-2 border border-line/60 rounded-t text-xls text-muted">
       <div className="w-6/12">
         <div>
           <Link
             href={`/matches/${match_id}`}
-            className="text-xs text-light-blue transition-all hover:text-cyan-500"
+            className="text-xs text-link transition-all hover:text-fg"
           >
             {match_id}
             <ArrowRightIcon />
@@ -75,7 +75,7 @@ const TeamMatch = ({
         </div>
         <Link
           href={`/teams/${opposing_team_id}`}
-          className="flex items-center text-xxs text-light-blue transition-all hover:text-cyan-500"
+          className="flex items-center text-xxs text-link transition-all hover:text-fg"
         >
           {opposing_team_name}
           <ArrowRightIcon />

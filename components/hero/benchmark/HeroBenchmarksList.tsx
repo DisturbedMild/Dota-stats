@@ -10,8 +10,8 @@ const HeroBenchmarksList = ({ result }: HeroBenchmarksProps) => {
 
   return (
     <>
-      <h3 className="mb-4 text-[#ffffff99] text-xls">
-        <span className="font-medium text-[#ffffffde]">Benchmark</span> Data
+      <h3 className="mb-4 text-muted text-xls">
+        <span className="font-medium text-fg">Benchmark</span> Data
         from professional matches
       </h3>
       <article className="grid grid-cols-3 gap-8">

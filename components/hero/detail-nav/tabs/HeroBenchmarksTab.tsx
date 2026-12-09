@@ -1,6 +1,7 @@
 "use client";
 
-import { Skeleton } from "@mui/material";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 import { useHeroBenchmarks } from "@/common/api";
 import HeroBenchmarksList from "@/components/hero/benchmark/HeroBenchmarksList";
@@ -14,8 +15,8 @@ const HeroBenchmarkTab = ({ currentHero }: HeroDetailsTabList) => {
   } = useHeroBenchmarks(currentHero.id);
 
   if (isLoading)
-    return <Skeleton variant="rectangular" width="100%" height="400px" />;
-  if (error) return <p>Something went wrong, try again later...</p>;
+    return <SkeletonTable rows={10} />;
+  if (error) return <ErrorState />;
 
   return <HeroBenchmarksList result={heroBenchmarks.result} />;
 };

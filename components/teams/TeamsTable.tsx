@@ -13,7 +13,7 @@ const TeamsTable = () => {
 
   return (
     <div className="mt-10">
-      <div className="flex px-6 py-2 rounded-t text-white uppercase bg-gradient-to-r from-secondary to-teal">
+      <div className="flex px-6 py-2 rounded-t text-white uppercase table-head">
         <div className="w-2/12">Rank</div>
         <div className="w-4/12 pl-4">Team</div>
         <div className="w-2/12 text-center">Rating</div>

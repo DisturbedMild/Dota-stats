@@ -11,7 +11,7 @@ const TabItem: React.FC<ITabProps> = ({
   className,
 }: ITabProps) => (
   <div
-    className={`tab-panel ${className}`}
+    className={`tab-panel animate-fade ${className ?? ""}`}
     role="tabpanel"
     aria-labelledby={`tab-${sanitizeForId(label)}`}
     id={`panel-${sanitizeForId(label)}`}

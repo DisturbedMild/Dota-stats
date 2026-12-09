@@ -101,15 +101,15 @@ const MatchOverviewTeams = () => {
   }: { radiantPicks: PickAndBans, direPicks: PickAndBans } = filterPickAndBansByTeam(picks_bans);
   return (
     <div>
-      <div className="mb-2"><span className="text-green">{radiant_name}</span>&nbsp;- Overview</div>
+      <div className="mb-2"><span className="text-win">{radiant_name}</span>&nbsp;- Overview</div>
       <MatchOverviewTeamTable team={teams.radiantTeam}/>
       <MatchOverviewTeamPicks picks={radiantPicks}/>
-      <div className="mb-2"><span className="text-error">{dire_name}</span>&nbsp;- Overview</div>
+      <div className="mb-2"><span className="text-loss">{dire_name}</span>&nbsp;- Overview</div>
       <MatchOverviewTeamTable team={teams.direTeam}/>
       <MatchOverviewTeamPicks picks={direPicks}/>
-      <div className="mb-2"><span className="text-error">{radiant_name}</span>&nbsp;- Abilities Overview</div>
+      <div className="mb-2"><span className="text-loss">{radiant_name}</span>&nbsp;- Abilities Overview</div>
       <AbilitiesTable team={teams.radiantTeam}/>
-      <div className="mb-2"><span className="text-error">{dire_name}</span>&nbsp;- Abilities Overview</div>
+      <div className="mb-2"><span className="text-loss">{dire_name}</span>&nbsp;- Abilities Overview</div>
       <AbilitiesTable team={teams.direTeam}/>
     </div>
   )

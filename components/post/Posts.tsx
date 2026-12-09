@@ -1,39 +1,39 @@
-import { Suspense } from "react";
-import Link from "next/link";
-
 import { PostItem } from "@/components/post/PostItem";
-import { Skeleton } from "@/components/ui/loaders/Skeleton";
+import ErrorState from "@/components/ui/feedback/ErrorState";
 import { Post } from "@/types/index";
 
 const postsUrl =
   "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=570&count=10";
 
-const getHeroes = async () => {
-  const res = await fetch(postsUrl);
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch data");
+const getPosts = async (): Promise<Post[] | null> => {
+  try {
+    const res = await fetch(postsUrl, { next: { revalidate: 900 } });
+    if (!res.ok) return null;
+    const { appnews } = await res.json();
+    return appnews.newsitems;
+  } catch {
+    return null;
   }
-
-  return res.json();
 };
 
 async function Posts() {
-  const { appnews } = await getHeroes();
-  const posts: Post[] = appnews.newsitems;
+  const posts = await getPosts();
 
   return (
-    <div className="flex flex-col gap-6 mt-2 px-2 py-2 w-full text-white">
-      <div className="flex justify-between">
-        <h1 className="text-2xl">Recent News:</h1>
-        <Link href="posts">All posts --- </Link>
-      </div>
-      {posts.map((item: Post) => (
-        <Suspense key={item.gid} fallback={<Skeleton />}>
-          <PostItem item={item} />
-        </Suspense>
-      ))}
-    </div>
+    <section aria-labelledby="news-heading">
+      <h2 id="news-heading" className="mb-3 font-display text-lg font-semibold">
+        Latest Dota 2 news
+      </h2>
+      {posts ? (
+        <ul className="flex flex-col gap-4">
+          {posts.map((item) => (
+            <PostItem key={item.gid} item={item} />
+          ))}
+        </ul>
+      ) : (
+        <ErrorState message="News from Steam is unavailable right now." />
+      )}
+    </section>
   );
 }
 

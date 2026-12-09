@@ -1,6 +1,6 @@
 "use client";
 
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import Image, { ImageLoaderProps } from "next/image";
 import Link from "next/link";
 
@@ -30,7 +30,7 @@ const TeamsTableItem = ({
   const ratingWithOrdinal = getNumberWithOrdinal(rank);
   const lastMatchTime = calculatedTimeFromLastMatch(last_match_time);
   return (
-    <div className="flex items-center px-6 py-2 border border-gray-200/10">
+    <div className="flex items-center px-6 py-2 border border-line/60">
       <div className="w-2/12">{ratingWithOrdinal}</div>
       <div className="w-4/12 flex gap-2">
         <div className="flex justify-center w-[70px]">
@@ -48,7 +48,7 @@ const TeamsTableItem = ({
         <div className="flex flex-col">
           <Link
             href={`/teams/${team_id}`}
-            className="text-xxs text-light-blue transition-all hover:text-cyan-500"
+            className="text-xxs text-link transition-all hover:text-fg"
           >
             {name ? name : tag}
             <ArrowRightIcon />

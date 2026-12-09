@@ -1,4 +1,4 @@
-import ArrowRightIcon from "@mui/icons-material/ArrowRight";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -14,11 +14,11 @@ const TeamMostPopularHero = ({
     .replaceAll(" ", "_")
     .toLocaleLowerCase();
   return (
-    <div className="flex items-center px-6 py-2 border border-gray-200/10 rounded-t text-xls text-[#ffffff99]">
+    <div className="flex items-center px-6 py-2 border border-line/60 rounded-t text-xls text-muted">
       <div className="w-8/12">
         <Link
           href={`/heroes/${hero_id}`}
-          className="flex gap-2 items-center w-max text-light-blue transition-all hover:text-cyan-500"
+          className="flex gap-2 items-center w-max text-link transition-all hover:text-fg"
         >
           <Image
             src={`/heroes/${transformedHeroNameForSrcLink}.png`}

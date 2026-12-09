@@ -17,30 +17,26 @@ export type HeroDetailsTabList = {
 
 const HeroDetailsTabList = ({ currentHero }: HeroDetailsTabList) => {
   return (
-    <TabList
-      className="flex gap-12 justify-center mb-10 pb-4 text-white border-b border-gray-700"
-      activeTabClasses="relative text-green-500 transition-all after:absolute after:left-2/4 after:-translate-x-1/2 after:-bottom-4 after:bg-green-500 after:w-28 after:h-1"
-      activeTabIndex={0}
-    >
-      <TabItem className="text-white" label="Items">
+    <TabList activeTabIndex={0}>
+      <TabItem label="Items">
         <HeroItemsPopularityTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Players">
+      <TabItem label="Players">
         <HeroPlayersTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Duration">
+      <TabItem label="Duration">
         <HeroMatchesDurationTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Ranking">
+      <TabItem label="Ranking">
         <HeroRankingTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Matches">
+      <TabItem label="Matches">
         <HeroMatchesTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Matchups">
+      <TabItem label="Matchups">
         <HeroMatchupsTab currentHero={currentHero} />
       </TabItem>
-      <TabItem className="text-white" label="Benchmarks">
+      <TabItem label="Benchmarks">
         <HeroBenchmarksTab currentHero={currentHero} />
       </TabItem>
     </TabList>

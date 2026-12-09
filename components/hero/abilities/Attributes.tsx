@@ -17,7 +17,7 @@ const Attributes = ({ currentHero }: AttributesProps) => {
           </div>
         </div>
         <div className="flex gap-2 items-center">
-          <div className="bg-green-600 rounded-full w-2 h-2"></div>
+          <div className="bg-win rounded-full w-2 h-2"></div>
           <div className="text-white text-xs">
             {currentHero.base_agi} + {currentHero.agi_gain}
           </div>

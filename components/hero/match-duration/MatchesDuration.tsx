@@ -48,8 +48,8 @@ const MatchesDuration = ({ heroMatchesDuration }: MatchesDurationProps) => {
 
   return (
     <>
-      <h3 className="mb-4 pl-4 text-[#ffffff99] text-xls">
-        <span className="font-medium text-[#ffffffde]">Duration</span> Data from
+      <h3 className="mb-4 pl-4 text-muted text-xls">
+        <span className="font-medium text-fg">Duration</span> Data from
         professional matches
       </h3>
       <article className="flex">

@@ -29,9 +29,9 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
     dispellable,
   } = ability;
   return (
-    <div className="absolute z-20 top-10 right-14 flex items-center p-1 w-[340px] cursor-pointer border border-gray-900 bg-slate-800 transition-all">
-      <div className="p-2 w-full bg-slate-700">
-        <div className="flex items-center gap-4 pb-2 border-b border-gray-500">
+    <div className="absolute z-20 top-10 right-14 flex items-center p-1 w-[340px] cursor-pointer border border-line bg-elevated transition-all">
+      <div className="p-2 w-full bg-elevated">
+        <div className="flex items-center gap-4 pb-2 border-b border-line">
           {!error && (
             <Image
               src={img}
@@ -53,7 +53,7 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
           <p className="text-white">{dname}</p>
         </div>
         {(behavior || bkbpierce || dispellable || dmg_type) && (
-          <div className="flex flex-col py-2 text-white text-xs border-b border-gray-500">
+          <div className="flex flex-col py-2 text-white text-xs border-b border-line">
             {behavior && (
               <div>
                 TARGET:{" "}
@@ -65,7 +65,7 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
             {dmg_type && <div>DAMAGE TYPE: {dmg_type}</div>}
           </div>
         )}
-        <p className="mt-2 text-xs text-white mb-2 pb-2 border-b border-gray-500">
+        <p className="mt-2 text-xs text-white mb-2 pb-2 border-b border-line">
           {desc}
         </p>
         {attrib.map((attr, i) => {
@@ -85,10 +85,10 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
             {lore}
           </div>
         )}
-        <div className="flex gap-4 mt-2 pt-2 border-t border-gray-500">
+        <div className="flex gap-4 mt-2 pt-2 border-t border-line">
           {typeof mc === "string" && (
             <div className="flex items-center gap-1 text-xs text-white">
-              <div className="bg-blue-500 w-3 h-3 rounded border-black" />
+              <div className="bg-blue-500 w-3 h-3 rounded border-line" />
               <span>{mc}</span>
             </div>
           )}

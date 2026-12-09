@@ -23,7 +23,7 @@ const HeroMatchupsItem = ({id, games, wins}: HeroMatchupsItem) => {
 
   return (
     hero && (
-      <div className="flex items-center px-6 py-2 border-t border-b border-gray-200/10 rounded-t">
+      <div className="flex items-center px-6 py-2 border-t border-b border-line/60 rounded-t">
         <div className="w-6/12 flex items-center gap-2 text-base">
           {imageSrc ? <Image
             src={imageSrc}

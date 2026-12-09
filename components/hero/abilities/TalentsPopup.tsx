@@ -52,7 +52,7 @@ const TalentsPopup = ({ talents }: TalentsPopupProps) => {
   }, [addLevelsToArray]);
 
   return (
-    <div className="absolute -bottom-20 right-14 flex items-center p-1 w-[440px] cursor-pointer z-10 border border-gray-900 bg-slate-800">
+    <div className="absolute -bottom-20 right-14 flex items-center p-1 w-[440px] cursor-pointer z-10 border border-line bg-elevated">
       <Image
         src={"/icons/talent_tree.svg"}
         width={150}

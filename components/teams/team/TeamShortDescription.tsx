@@ -27,15 +27,15 @@ const TeamShortDescription = () => {
       <div>
         <h1 className="text-2xl">{teamDescription?.name}</h1>
         <div className="flex gap-8 justify-between text-center">
-          <div className="flex flex-col uppercase text-success">
+          <div className="flex flex-col uppercase text-win">
             <span>Wins</span>
             <span>{teamDescription?.wins}</span>
           </div>
-          <div className="flex flex-col uppercase text-error">
+          <div className="flex flex-col uppercase text-loss">
             <span>Losses</span>
             <span>{teamDescription?.losses}</span>
           </div>
-          <div className="flex flex-col uppercase text-teal">
+          <div className="flex flex-col uppercase text-brand">
             <span>Rating</span>
             <span>{teamDescription?.rating}</span>
           </div>

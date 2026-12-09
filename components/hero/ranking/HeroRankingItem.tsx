@@ -24,7 +24,7 @@ const HeroRankingItem = ({
   avatar,
 }: HeroRankingItemProps) => {
   return (
-    <div className="flex items-center px-6 py-2 border-t border-b border-gray-200/10">
+    <div className="flex items-center px-6 py-2 border-t border-b border-line/60">
       <div className="w-3/12 text-xls">{getNumberWithOrdinal(rank)}</div>
       <div className="w-7/12 flex gap-2 items-center">
         <Image

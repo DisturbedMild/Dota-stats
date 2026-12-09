@@ -1,45 +1,43 @@
 "use client";
 
 import { useContext } from "react";
-import { ImageLoaderProps } from "next/image";
 import Image from "next/image";
 
 import { ItemsContext } from "@/common/context/items-context";
 import ChoseShopItemComponents from "@/components/items/chosenShopItemComponents";
+import { steamLoader } from "@/common/utils/images";
 
-const imageLoader = ({ src, width }: ImageLoaderProps) => {
-  return `https://cdn.cloudflare.steamstatic.com${src}?w=${width}`;
-};
 
 const ChosenShopItem = () => {
   const { currentActiveItem } = useContext(ItemsContext);
 
   if (currentActiveItem === null)
     return (
-      <div className="flex flex-col justify-center p-2 w-3/12 bg-secondary/30 text-center transition-all">
-        <h2 className="text-4xl text-white/20">
-          You still didn&apos;t chose an item.
-        </h2>
+      <div className="card flex flex-col items-center justify-center gap-2 px-6 py-16 text-center">
+        <p className="font-display text-lg font-semibold text-fg">Pick an item</p>
+        <p className="text-sm text-muted">
+          Select any item to see its stats, abilities and build path.
+        </p>
       </div>
     );
 
   return (
-    <div className="w-3/12 h-max bg-secondary/30 transition-all">
-      <div className="grid grid-cols-66-160 gap-x-4 px-1.5 py-3">
+    <div className="card animate-fade overflow-hidden">
+      <div className="flex items-center gap-4 border-b border-line/70 p-4">
         <Image
           src={currentActiveItem.img}
           alt={currentActiveItem.dname}
-          loader={imageLoader}
+          loader={steamLoader}
           width={66}
           height={48}
           loading="lazy"
-          className="h-full border border-black"
+          className="rounded border border-line"
         />
-        <div className="flex flex-col w-48">
-          <span className="text-xls">
-            {currentActiveItem.dname.toUpperCase()}
+        <div className="flex min-w-0 flex-col">
+          <span className="font-display text-lg font-semibold leading-tight">
+            {currentActiveItem.dname}
           </span>
-          <span className="flex currentActiveItems-center gap-1 text-xls text-amber-300">
+          <span className="flex items-center gap-1 text-xls text-gold">
             <Image
               src="/icons/gold.png"
               alt="gold"
@@ -52,11 +50,11 @@ const ChosenShopItem = () => {
         </div>
       </div>
       <div
-        className={`flex flex-col mb-3 px-1.5 pb-1 text-xls ${
+        className={`flex flex-col gap-0.5 px-4 py-3 text-xls text-muted ${
           (currentActiveItem.behavior ||
             currentActiveItem.dmg_type ||
             currentActiveItem.bkbpierce) &&
-          "border-b border-b-white"
+          "border-b border-line/70"
         }`}
       >
         {currentActiveItem.behavior && (
@@ -77,11 +75,11 @@ const ChosenShopItem = () => {
             <span
               className={`${
                 currentActiveItem.dmg_type === "Physical"
-                  ? "text-pink-800"
+                  ? "text-loss"
                   : currentActiveItem.dmg_type === "Magical"
-                    ? "text-blue-600"
-                    : "text-amber-300"
-              }}`}
+                    ? "text-link"
+                    : "text-gold"
+              }`}
             >
               {currentActiveItem.dmg_type}
             </span>
@@ -91,7 +89,7 @@ const ChosenShopItem = () => {
           currentActiveItem.bkbpierce === "Yes" && (
             <div>
               <span>PIERCES DEBUFF IMMUNITY: </span>
-              <span className="text-green-600">
+              <span className="text-win">
                 {currentActiveItem.bkbpierce}
               </span>
             </div>
@@ -101,19 +99,19 @@ const ChosenShopItem = () => {
             <div>
               <span>DISPELLABLE: </span>
               <span
-                className={`${currentActiveItem.dispellable === "Yes" ? "text-green-600" : "text-pink-800"}`}
+                className={`${currentActiveItem.dispellable === "Yes" ? "text-win" : "text-loss"}`}
               >
                 {currentActiveItem.dispellable}
               </span>
             </div>
           )}
       </div>
-      <div className=" px-1.5 py-2 bg-gray-900/60">
+      <div className="px-4 py-3">
         <div className="flex flex-col">
           {currentActiveItem?.attrib.map(
             (attr) =>
               attr.display && (
-                <span key={attr.key} className="text-xls py-[1px]">
+                <span key={attr.key} className="text-xls py-px text-fg">
                   {attr.display?.replace("{value}", attr.value)}
                 </span>
               ),
@@ -123,17 +121,17 @@ const ChosenShopItem = () => {
           if (ability.type === "active") {
             return (
               <div className="mt-2" key={ability.title}>
-                <div className="flex justify-between currentActiveItems-center px-2 py-1 text-xls bg-gradient-to-r from-[#40b91a99] to-[#020024]">
+                <div className="flex justify-between items-center rounded-t px-2 py-1 text-xls font-semibold text-win bg-win/10">
                   <span>Use: {ability.title}</span>
                   <div className="inline-flex gap-2">
                     {currentActiveItem?.mc && (
-                      <div className="flex currentActiveItems-center gap-1 text-xs">
-                        <div className="bg-blue-500 w-3 h-3 rounded border-black" />
+                      <div className="flex items-center gap-1 text-xs">
+                        <div className="bg-blue-500 w-3 h-3 rounded border-line" />
                         <span>{currentActiveItem.mc}</span>
                       </div>
                     )}
                     {currentActiveItem?.cd && (
-                      <div className="flex currentActiveItems-center gap-1 text-xs">
+                      <div className="flex items-center gap-1 text-xs">
                         <Image
                           src="/icons/ability_cooldown.png"
                           alt={"Ability cooldown"}
@@ -146,7 +144,7 @@ const ChosenShopItem = () => {
                     )}
                   </div>
                 </div>
-                <div className="px-2 py-1 bg-black/20 text-xs bg-gradient-to-r from-[#40b91a99] to-[#020024]">
+                <div className="rounded-b px-2 py-1.5 text-xs text-muted bg-win/5">
                   {ability.description}
                 </div>
               </div>
@@ -155,17 +153,17 @@ const ChosenShopItem = () => {
 
           return (
             <div className="my-2" key={ability.title}>
-              <div className="flex justify-between currentActiveItems-center px-2 py-1 text-xls bg-gradient-to-r from-[#2b2d69] to-[#02002499]">
+              <div className="flex justify-between items-center rounded-t px-2 py-1 text-xls font-semibold text-link bg-link/10">
                 <span>Passive: {ability.title}</span>
                 <div className="inline-flex gap-2">
                   {currentActiveItem?.mc && (
-                    <div className="flex currentActiveItems-center gap-1 text-xs">
-                      <div className="bg-blue-500 w-3 h-3 rounded border-black" />
+                    <div className="flex items-center gap-1 text-xs">
+                      <div className="bg-blue-500 w-3 h-3 rounded border-line" />
                       <span>{currentActiveItem.mc}</span>
                     </div>
                   )}
                   {currentActiveItem?.cd && (
-                    <div className="flex currentActiveItems-center gap-1 text-xs">
+                    <div className="flex items-center gap-1 text-xs">
                       <Image
                         src="/icons/ability_cooldown.png"
                         alt={"Ability cooldown"}
@@ -178,21 +176,21 @@ const ChosenShopItem = () => {
                   )}
                 </div>
               </div>
-              <div className="px-2 py-1 bg-gradient-to-r from-[#2b2d69] to-[#02002499] text-xs">
+              <div className="rounded-b px-2 py-1.5 text-xs text-muted bg-link/5">
                 {ability.description}
               </div>
             </div>
           );
         })}
         {currentActiveItem.hint?.length > 0 && (
-          <div className="flex flex-col my-2 px-2 py-1 bg-black/30 text-white/40 text-xls">
+          <div className="flex flex-col my-2 rounded px-2 py-1.5 bg-base/60 text-subtle text-xls">
             {currentActiveItem.hint.map((hint) => (
               <div key={hint}>{hint}</div>
             ))}
           </div>
         )}
         {currentActiveItem.lore && (
-          <div className="my-2 px-2 py-1 bg-black/70 text-white/40 text-xls italic">
+          <div className="my-2 rounded px-2 py-1.5 bg-base/60 text-subtle text-xls italic">
             {currentActiveItem.lore}
           </div>
         )}

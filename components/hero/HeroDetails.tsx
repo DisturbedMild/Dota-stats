@@ -41,24 +41,24 @@ const heroDetails = ({ currentHero }: HeroDetailsProps) => {
           <div className="w-1/4">
             {baseAttack && (
               <>
-                <div className="flex justify-between bg-secondary/30 px-4 py-3">
+                <div className="flex justify-between bg-surface px-4 py-3">
                   <span>Base attack:</span>
                   <span>
                     {(baseAttack + currentHero.base_attack_min).toFixed(0)} -{" "}
                     {(baseAttack + currentHero.base_attack_max).toFixed(0)}
                   </span>
                 </div>
-                <div className="flex justify-between  bg-secondary/70 px-4 py-3">
+                <div className="flex justify-between  bg-elevated px-4 py-3">
                   <span>Attack range:</span>
                   <span>{currentHero.attack_range}</span>
                 </div>
-                <div className="flex justify-between  bg-secondary/30 px-4 py-3">
+                <div className="flex justify-between  bg-surface px-4 py-3">
                   <span>Attack speed:</span>
                   <span>
                     {currentHero.base_attack_time + currentHero.base_agi}
                   </span>
                 </div>
-                <div className="flex justify-between  bg-secondary/70 px-4 py-3">
+                <div className="flex justify-between  bg-elevated px-4 py-3">
                   <span>Projectile speed:</span>
                   <span>{currentHero.projectile_speed}</span>
                 </div>
@@ -66,11 +66,11 @@ const heroDetails = ({ currentHero }: HeroDetailsProps) => {
             )}
           </div>
           <div className="w-1/4">
-            <div className="flex justify-between bg-secondary/30 px-4 py-3">
+            <div className="flex justify-between bg-surface px-4 py-3">
               <span>Health:</span>
               <span>{currentHero.base_health + currentHero.base_str * 22}</span>
             </div>
-            <div className="flex justify-between bg-secondary/70 px-4 py-3">
+            <div className="flex justify-between bg-elevated px-4 py-3">
               <span>Health regen:</span>
               <span>
                 {(
@@ -79,11 +79,11 @@ const heroDetails = ({ currentHero }: HeroDetailsProps) => {
                 ).toFixed(1)}
               </span>
             </div>
-            <div className="flex justify-between bg-secondary/30 px-4 py-3">
+            <div className="flex justify-between bg-surface px-4 py-3">
               <span>Mana:</span>
               <span>{currentHero.base_mana + currentHero.base_int * 12}</span>
             </div>
-            <div className="flex justify-between bg-secondary/70 px-4 py-3">
+            <div className="flex justify-between bg-elevated px-4 py-3">
               <span>Mana regen:</span>
               <span>
                 {(
@@ -94,7 +94,7 @@ const heroDetails = ({ currentHero }: HeroDetailsProps) => {
             </div>
           </div>
           <div className="w-1/4">
-            <div className="flex justify-between bg-secondary/30 px-4 py-3">
+            <div className="flex justify-between bg-surface px-4 py-3">
               <span>Base armor:</span>
               <span>
                 {(
@@ -103,25 +103,25 @@ const heroDetails = ({ currentHero }: HeroDetailsProps) => {
                 ).toFixed(1)}
               </span>
             </div>
-            <div className="flex justify-between bg-secondary/70 px-4 py-3">
+            <div className="flex justify-between bg-elevated px-4 py-3">
               <span>MAGIC RESISTANCE:</span>
               <span>{currentHero.base_mr + currentHero.base_int * 0.1}%</span>
             </div>
-            <div className="flex justify-between bg-secondary/30 px-4 py-3">
+            <div className="flex justify-between bg-surface px-4 py-3">
               <span>MOVE SPEED:</span>
               <span>{currentHero.move_speed}</span>
             </div>
-            <div className="flex justify-between bg-secondary/70 px-4 py-3">
+            <div className="flex justify-between bg-elevated px-4 py-3">
               <span>TURN SPEED:</span>
               <span>{currentHero.turn_rate ? currentHero.turn_rate : ""}</span>
             </div>
           </div>
           <div className="w-1/4">
-            <div className="flex justify-between bg-secondary/30 px-4 py-3">
+            <div className="flex justify-between bg-surface px-4 py-3">
               <span>NUMBER OF LEGS:</span>
               <span>{currentHero.legs}</span>
             </div>
-            <div className="flex justify-between bg-secondary/70 px-4 py-3">
+            <div className="flex justify-between bg-elevated px-4 py-3">
               <span>CM ENABLED:</span>
               <span>{currentHero.cm_enabled ? "yes" : "no"}</span>
             </div>

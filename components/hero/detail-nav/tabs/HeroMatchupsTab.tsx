@@ -1,6 +1,7 @@
 "use client";
 
-import { Skeleton } from "@mui/material";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 import { useHeroMatchups } from "@/common/api";
 import { Matchup } from "@/common/types";
@@ -14,6 +15,10 @@ const HeroMatchupsTab = ({ currentHero }: HeroDetailsTabList) => {
     data: heroMatchups,
     error,
   } = useHeroMatchups(currentHero.id);
+
+  if (isLoading)
+    return <SkeletonTable rows={10} />;
+  if (error || !Array.isArray(heroMatchups)) return <ErrorState />;
 
   const calculatedHeroMatchupsWinrateWithAdvantage = heroMatchups.map(
     (heroMatchup: Matchup) => {
@@ -29,10 +34,6 @@ const HeroMatchupsTab = ({ currentHero }: HeroDetailsTabList) => {
       };
     },
   );
-
-  if (isLoading)
-    return <Skeleton variant="rectangular" width="100%" height="400px" />;
-  if (error) return <p>Something went wrong, try again later...</p>;
 
   return (
     <HeroMatchups

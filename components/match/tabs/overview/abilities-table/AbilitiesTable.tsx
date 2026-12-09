@@ -8,7 +8,7 @@ const AbilitiesTable = ({team}: {team: FullMatchInfoPlayer[]}) => {
 
   return (
     <div className="mb-10">
-      <table className="w-full border border-main/40 rounded">
+      <table className="w-full border border-line rounded">
         <AbilitiesTableHeading/>
         <AbilitiesTableBody team={team} />
       </table>

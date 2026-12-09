@@ -27,8 +27,8 @@ const HeroPlayers = ({ heroPlayers }: HeroPlayersProps) => {
   return (
     <>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[#ffffff99] text-xls">
-          <span className="font-medium text-[#ffffffde]">Players</span> Data
+        <h3 className="text-muted text-xls">
+          <span className="font-medium text-fg">Players</span> Data
           from professional matches
         </h3>
         <Pagination
@@ -39,8 +39,8 @@ const HeroPlayers = ({ heroPlayers }: HeroPlayersProps) => {
           onPageChange={handlePageChange}
         />
       </div>
-      <article className="rounded border border-gray-300/10">
-        <header className="flex px-6 py-2 rounded-t text-white uppercase bg-gradient-to-r from-secondary to-teal">
+      <article className="rounded border border-line/60">
+        <header className="flex px-6 py-2 rounded-t text-white uppercase table-head">
           <div className="w-6/12 text-base">ACCOUNT ID</div>
           <div className="w-2/12 text-base text-center cursor-pointer">
             GAMES

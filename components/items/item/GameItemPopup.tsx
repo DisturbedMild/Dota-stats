@@ -14,7 +14,7 @@ const imageLoader = ({src, width}: ImageLoaderProps) => {
 const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
   return (
     <div
-      className={"absolute bottom-4 right-10 -translate-x-1 translate-y-2/4 w-72 bg-gray-800 cursor-pointer z-10 border border-gray-900 " + className}>
+      className={"absolute bottom-4 right-10 -translate-x-1 translate-y-2/4 w-72 bg-gray-800 cursor-pointer z-10 border border-line " + className}>
       <div className="grid grid-cols-66-160 items-start gap-x-4 px-1.5 py-3">
         <Image
           src={item.img}
@@ -22,7 +22,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
           loader={imageLoader}
           width={66}
           height={48}
-          className="h-full border border-black"
+          className="h-full border border-line"
         />
         <div className="flex flex-col w-48">
           <span className="text-xls">{item.dname.toUpperCase()}</span>
@@ -60,7 +60,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
             <span
               className={`${
                 item.dmg_type === "Physical"
-                  ? "text-pink-800"
+                  ? "text-loss"
                   : item.dmg_type === "Magical"
                     ? "text-blue-600"
                     : "text-amber-300"
@@ -73,14 +73,14 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
         {item.bkbpierce && item.bkbpierce === "Yes" && (
           <div>
             <span>PIERCES DEBUFF IMMUNITY: </span>
-            <span className="text-green-600">{item.bkbpierce}</span>
+            <span className="text-win">{item.bkbpierce}</span>
           </div>
         )}
         {item.dispellable && item.dispellable !== "No" && (
           <div>
             <span>DISPELLABLE: </span>
             <span
-              className={`${item.dispellable === "Yes" ? "text-green-600" : "text-pink-800"}`}
+              className={`${item.dispellable === "Yes" ? "text-win" : "text-loss"}`}
             >
               {item.dispellable}
             </span>
@@ -108,7 +108,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                   <div className="inline-flex gap-2">
                     {item.mc && (
                       <div className="flex items-center gap-1 text-xs">
-                        <div className="bg-blue-500 w-3 h-3 rounded border-black"/>
+                        <div className="bg-blue-500 w-3 h-3 rounded border-line"/>
                         <span>{item.mc}</span>
                       </div>
                     )}
@@ -141,7 +141,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                 <div className="inline-flex gap-2">
                   {item.mc && (
                     <div className="flex items-center gap-1 text-xs">
-                      <div className="bg-blue-500 w-3 h-3 rounded border-black"/>
+                      <div className="bg-blue-500 w-3 h-3 rounded border-line"/>
                       <span>{item.mc}</span>
                     </div>
                   )}
