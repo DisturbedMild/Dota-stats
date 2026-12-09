@@ -37,7 +37,7 @@ const KillsMatrix = ({ side, teamName, players, enemies }: KillsMatrixProps) => 
           </thead>
           <tbody>
             {players.map((player, row) => (
-              <tr key={player.slot} className="table-row">
+              <tr key={player.slot} className="data-row">
                 <td className="px-4 py-2">
                   <PlayerCell player={player} />
                 </td>

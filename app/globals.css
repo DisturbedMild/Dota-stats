@@ -82,7 +82,7 @@
     @apply bg-elevated/80 text-xxs font-semibold uppercase tracking-wider text-muted;
   }
 
-  .table-row {
+  .data-row {
     @apply border-b border-line/50 transition-colors last:border-b-0 hover:bg-hover/50;
   }
 
