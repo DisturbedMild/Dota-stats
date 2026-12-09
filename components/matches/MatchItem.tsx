@@ -1,4 +1,4 @@
-import * as heroesData from "dotaconstants/build/heroes.json"
+import * as heroesData from "@dota-constants/heroes.json"
 import Image from "next/image";
 
 import {convertTime} from "@/common/utils/convertTime";

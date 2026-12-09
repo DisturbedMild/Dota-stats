@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import abilitiesData from "dotaconstants/build/abilities.json"
-import aghsDescData from "dotaconstants/build/aghs_desc.json"
+import abilitiesData from "@dota-constants/abilities.json"
+import aghsDescData from "@dota-constants/aghs_desc.json"
 import Image from "next/image";
 import { useParams } from "next/navigation";
 
@@ -12,7 +12,7 @@ import {Abilities, Ability, AghDescription} from "@/types/index";
 
 const AghanimAndShard = () => {
   const abilities: Record<string, Ability> = JSON.parse(JSON.stringify(abilitiesData))
-  const { heroId }: { heroId: string } = useParams();
+  const { heroId } = useParams<{ heroId: string }>();
   const [showPopup, setShowPopup] = useState(false);
   const [aghanimAbility, setAghanimAbility] = useState<Ability | null>(null);
   const [shardAbility, setShardAbility] = useState<Ability | null>(null);

@@ -7,7 +7,7 @@ export function useDebounce<Callback extends CallbackFn>(
   callback: Callback,
   delay = 1000,
 ) {
-  const timer = useRef<Timer>();
+  const timer = useRef<Timer | undefined>(undefined);
 
   useEffect(() => {
     return () => {

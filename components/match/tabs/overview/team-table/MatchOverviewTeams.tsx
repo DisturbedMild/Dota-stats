@@ -1,5 +1,5 @@
-import heroAbilitiesData from "dotaconstants/build/hero_abilities.json"
-import heroesData from "dotaconstants/build/heroes.json"
+import heroAbilitiesData from "@dota-constants/hero_abilities.json"
+import heroesData from "@dota-constants/heroes.json"
 
 import {useMatch} from "@/common/context/match-context";
 import formatHeroLocalizedName from "@/common/utils/formatHeroLocalizedName";

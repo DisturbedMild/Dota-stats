@@ -1,6 +1,6 @@
 import {Tooltip} from "react-tooltip";
-import abilitiesData from "dotaconstants/build/abilities.json"
-import aghanimsDescriptionsData from 'dotaconstants/build/aghs_desc.json'
+import abilitiesData from "@dota-constants/abilities.json"
+import aghanimsDescriptionsData from '@dota-constants/aghs_desc.json'
 import Image from "next/image";
 
 import AghanimPopup from "@/components/hero/abilities/AghanimPopup";

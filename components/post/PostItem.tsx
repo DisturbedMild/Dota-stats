@@ -7,7 +7,7 @@ import { Post } from "@/types/index";
 import defaultPostImage from "./default-post.png";
 
 const formatPostsContent = (post: Post) => {
-  if ((post.feedlabel = "Community Announcements")) {
+  if (post.feedlabel === "Community Announcements") {
     const content = post.contents;
     const getImgSrc = content.split("[/img]")[0].split("[img]")[1];
 
