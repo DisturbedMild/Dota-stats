@@ -1,7 +1,8 @@
 "use client";
 
 import { useHeroMatchups } from "@/common/api";
-import Spinner from "@/components/ui/loaders/Spinner";
+import { cn } from "@/common/utils/cn";
+import { Skeleton } from "@/components/ui/loaders/Skeleton";
 import { HeroStats, Matchup } from "@/types/index";
 
 type HeroShortDescriptionProps = {
@@ -33,27 +34,45 @@ const HeroShortDescription = ({ currentHero }: HeroShortDescriptionProps) => {
 
   const winrate = heroOverallWinrate(heroMatchupsData);
 
-  if (isLoading) return <p>Loading...</p>;
-  if (error) return <p>Something went wrong, try again later...</p>;
+  const attrLabel: Record<string, string> = {
+    str: "Strength",
+    agi: "Agility",
+    int: "Intelligence",
+    all: "Universal",
+  };
 
   return (
-    <div className="text-lg text-white w-4/12">
-      <h1 className="my-2 text-4xl font-bold">{currentHero?.localized_name}</h1>
-      <div>
-        {currentHero?.attack_type} -{" "}
-        <span className="uppercase text-xs text-gray-500">
-          {currentHero?.roles.join(", ")}
-        </span>
+    <div className="min-w-0">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+        {attrLabel[currentHero?.primary_attr ?? ""] ?? "Hero"} · {currentHero?.attack_type}
+      </p>
+      <h1 className="mt-1 font-display text-4xl font-bold leading-none sm:text-5xl">
+        {currentHero?.localized_name}
+      </h1>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {currentHero?.roles.map((role) => (
+          <span key={role} className="chip">
+            {role}
+          </span>
+        ))}
       </div>
-      <div
-        className={`flex items-center gap-2 my-3 text-xs uppercase 
-        ${winrate === 0 ? "text-white" : winrate < 50 ? "text-loss" : "text-win"}`}
-      >
-        Winrate:{" "}
-        {winrate === 0 ? (
-          <Spinner w={12} h={12} lineColor={"#00da96"} />
+      <div className="mt-5 inline-flex flex-col rounded-lg border border-line/70 bg-base/50 px-4 py-2">
+        <span className="text-xxs font-semibold uppercase tracking-wider text-subtle">
+          Win rate (all matchups)
+        </span>
+        {isLoading ? (
+          <Skeleton className="mt-1 h-7 w-20" />
+        ) : error || !winrate ? (
+          <span className="font-display text-2xl font-bold text-subtle">—</span>
         ) : (
-          winrate + "%"
+          <span
+            className={cn(
+              "font-display text-2xl font-bold tabular-nums",
+              winrate < 50 ? "text-loss" : "text-win",
+            )}
+          >
+            {winrate}%
+          </span>
         )}
       </div>
     </div>

@@ -38,7 +38,7 @@ const HeroMatchesItem = ({ match }: HeroMatchesItemProps) => {
   );
 
   return (
-    <div className="flex items-center px-6 py-2 border-t border-b border-line/60">
+    <div className="table-row flex min-w-[640px] items-center px-4 py-2.5 text-sm">
       <div className="w-3/12 text-xls">{match.account_id}</div>
       <div className="flex flex-col w-2/12 text-muted">
         <span className="text-xls">
@@ -68,7 +68,7 @@ const HeroMatchesItem = ({ match }: HeroMatchesItemProps) => {
             style={{ width: `${KDAPercentages.deathsPercentage}%` }}
           ></span>
           <span
-            className={`inline-block h-1 bg-[#ffffff99]`}
+            className={`inline-block h-1 bg-muted`}
             style={{ width: `${KDAPercentages.assistsPercentage}%` }}
           ></span>
         </div>

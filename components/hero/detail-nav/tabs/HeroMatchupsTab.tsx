@@ -1,13 +1,12 @@
 "use client";
 
-import ErrorState from "@/components/ui/feedback/ErrorState";
-import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
-
 import { useHeroMatchups } from "@/common/api";
 import { Matchup } from "@/common/types";
 import { calculateWilsonScore } from "@/common/utils/calculateWilsonScore";
 import { HeroDetailsTabList } from "@/components/hero/detail-nav/HeroDetailsTabList";
 import HeroMatchups from "@/components/hero/matchups/HeroMatchups";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 const HeroMatchupsTab = ({ currentHero }: HeroDetailsTabList) => {
   const {

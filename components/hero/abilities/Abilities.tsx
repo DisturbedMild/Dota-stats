@@ -45,7 +45,7 @@ const Abilities = ({ currentHeroAbilitiesInfo, talents }: AbilitiesProps) => {
   );
 
   return (
-    <div className="flex flex-wrap items-center gap-2 justify-center">
+    <div className="flex flex-wrap items-center gap-2">
       <Talents talents={talents} />
       {abilities.map((ability: Ability) => (
         <AbilityItem

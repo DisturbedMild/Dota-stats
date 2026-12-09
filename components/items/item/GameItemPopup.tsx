@@ -14,7 +14,7 @@ const imageLoader = ({src, width}: ImageLoaderProps) => {
 const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
   return (
     <div
-      className={"absolute bottom-4 right-10 -translate-x-1 translate-y-2/4 w-72 bg-gray-800 cursor-pointer z-10 border border-line " + className}>
+      className={"absolute bottom-4 right-10 -translate-x-1 translate-y-2/4 w-72 rounded-lg bg-surface shadow-card cursor-pointer z-30 border border-line " + className}>
       <div className="grid grid-cols-66-160 items-start gap-x-4 px-1.5 py-3">
         <Image
           src={item.img}
@@ -26,7 +26,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
         />
         <div className="flex flex-col w-48">
           <span className="text-xls">{item.dname.toUpperCase()}</span>
-          <span className="flex items-center gap-1 text-xls text-amber-300">
+          <span className="flex items-center gap-1 text-xls text-gold">
             <Image
               src="/icons/gold.png"
               alt="gold"
@@ -50,7 +50,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
             {typeof item.behavior === "string" && <span>{item.behavior}</span>}
             {Array.isArray(item.behavior) &&
               item.behavior.map((behavior) => (
-                <span key={Math.random() * 10000}> {behavior} </span>
+                <span key={behavior}> {behavior} </span>
               ))}
           </div>
         )}
@@ -63,7 +63,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                   ? "text-loss"
                   : item.dmg_type === "Magical"
                     ? "text-blue-600"
-                    : "text-amber-300"
+                    : "text-gold"
               }}`}
             >
               {item.dmg_type}
@@ -87,12 +87,12 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
           </div>
         )}
       </div>
-      <div className=" px-1.5 py-2 bg-gray-900/60">
+      <div className="px-1.5 py-2">
         <div className="flex flex-col">
           {item?.attrib.map(
             (attr) =>
               attr.display && (
-                <span key={Math.random() * 10000} className="text-xls py-[1px]">
+                <span key={attr.key} className="text-xls py-[1px]">
                   {attr.display?.replace("{value}", attr.value)}
                 </span>
               ),
@@ -101,9 +101,9 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
         {item?.abilities?.map((ability) => {
           if (ability.type === "active") {
             return (
-              <div className="mt-2" key={Math.random() * 10000}>
+              <div className="mt-2" key={ability.title}>
                 <div
-                  className="flex justify-between items-center px-2 py-1 text-xls bg-gradient-to-r from-[#40b91a99] to-[#020024]">
+                  className="flex justify-between items-center px-2 py-1 text-xls bg-win/10">
                   <span>Use: {ability.title}</span>
                   <div className="inline-flex gap-2">
                     {item.mc && (
@@ -126,7 +126,7 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                     )}
                   </div>
                 </div>
-                <div className="px-2 py-1 bg-black/20 text-xs bg-gradient-to-r from-[#40b91a99] to-[#020024]">
+                <div className="px-2 py-1 text-xs text-muted bg-win/5">
                   {ability.description}
                 </div>
               </div>
@@ -134,9 +134,9 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
           }
 
           return (
-            <div className="my-2" key={Math.random() * 10000}>
+            <div className="my-2" key={ability.title}>
               <div
-                className="flex justify-between items-center px-2 py-1 text-xls bg-gradient-to-r from-[#2b2d69] to-[#02002499]">
+                className="flex justify-between items-center px-2 py-1 text-xls bg-link/10">
                 <span>Passive: {ability.title}</span>
                 <div className="inline-flex gap-2">
                   {item.mc && (
@@ -159,21 +159,21 @@ const GameItemPopup = ({item, className = ""}: GameItemPopup) => {
                   )}
                 </div>
               </div>
-              <div className="px-2 py-1 bg-gradient-to-r from-[#2b2d69] to-[#02002499] text-xs">
+              <div className="px-2 py-1 bg-link/5 text-xs text-muted">
                 {ability.description}
               </div>
             </div>
           );
         })}
         {item.hint?.length > 0 && (
-          <div className="flex flex-col my-2 px-2 py-1 bg-black/30 text-white/40 text-xls">
+          <div className="flex flex-col my-2 px-2 py-1 bg-base/60 text-subtle text-xls">
             {item.hint.map((hint) => (
-              <div key={Math.random() * 10000}>{hint}</div>
+              <div key={hint}>{hint}</div>
             ))}
           </div>
         )}
         {item.lore && (
-          <div className="my-2 px-2 py-1 bg-black/70 text-white/40 text-xls italic">
+          <div className="my-2 px-2 py-1 bg-base/60 text-subtle text-xls italic">
             {item.lore}
           </div>
         )}

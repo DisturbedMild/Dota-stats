@@ -1,11 +1,10 @@
 "use client";
 
-import ErrorState from "@/components/ui/feedback/ErrorState";
-import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
-
 import { useHeroBenchmarks } from "@/common/api";
 import HeroBenchmarksList from "@/components/hero/benchmark/HeroBenchmarksList";
 import { HeroDetailsTabList } from "@/components/hero/detail-nav/HeroDetailsTabList";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 const HeroBenchmarkTab = ({ currentHero }: HeroDetailsTabList) => {
   const {

@@ -1,7 +1,7 @@
-import { ArrowRightIcon } from "@/components/ui/icons";
 import Link from "next/link";
 
 import PlayerHeroFacet from "@/components/match/tabs/overview/facet/PlayerHeroFacet";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import {HeroFacet} from "@/types/index";
 
 interface ShortHeroDescProps {

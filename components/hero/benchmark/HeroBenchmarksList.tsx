@@ -10,11 +10,11 @@ const HeroBenchmarksList = ({ result }: HeroBenchmarksProps) => {
 
   return (
     <>
-      <h3 className="mb-4 text-muted text-xls">
+      <h3 className="mb-3 text-sm text-muted">
         <span className="font-medium text-fg">Benchmark</span> Data
         from professional matches
       </h3>
-      <article className="grid grid-cols-3 gap-8">
+      <article className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {resultKeys.map((key) => (
           <HeroBenchmarksItem key={key} name={key} result={result[key]} />
         ))}

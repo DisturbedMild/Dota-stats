@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 
+import QuickLinks from "@/components/home/QuickLinks";
 import AsideMatches from "@/components/matches/AsideMatches";
 import Posts from "@/components/post/Posts";
 import PostsSkeleton from "@/components/post/PostsSkeleton";
-import QuickLinks from "@/components/home/QuickLinks";
 
 const HomePage = () => {
   return (

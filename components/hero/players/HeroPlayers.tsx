@@ -27,7 +27,7 @@ const HeroPlayers = ({ heroPlayers }: HeroPlayersProps) => {
   return (
     <>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-muted text-xls">
+        <h3 className="mb-3 text-sm text-muted">
           <span className="font-medium text-fg">Players</span> Data
           from professional matches
         </h3>
@@ -39,16 +39,16 @@ const HeroPlayers = ({ heroPlayers }: HeroPlayersProps) => {
           onPageChange={handlePageChange}
         />
       </div>
-      <article className="rounded border border-line/60">
-        <header className="flex px-6 py-2 rounded-t text-white uppercase table-head">
-          <div className="w-6/12 text-base">ACCOUNT ID</div>
-          <div className="w-2/12 text-base text-center cursor-pointer">
+      <article className="card overflow-x-auto">
+        <header className="table-head flex min-w-[640px] px-4 py-2.5">
+          <div className="w-6/12">ACCOUNT ID</div>
+          <div className="w-2/12 text-center cursor-pointer">
             GAMES
           </div>
-          <div className="w-2/12 text-base text-center cursor-pointer">
+          <div className="w-2/12 text-center cursor-pointer">
             WIN %
           </div>
-          <div className="w-2/12 text-base text-center cursor-pointer">
+          <div className="w-2/12 text-center cursor-pointer">
             ADVANTAGE
           </div>
         </header>

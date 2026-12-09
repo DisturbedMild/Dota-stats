@@ -1,5 +1,5 @@
-import { AlertIcon } from "@/components/ui/icons";
 import { cn } from "@/common/utils/cn";
+import { AlertIcon } from "@/components/ui/icons";
 
 type ErrorStateProps = {
   title?: string;

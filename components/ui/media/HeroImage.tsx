@@ -57,7 +57,12 @@ const HeroImage = ({
       <span
         role="img"
         aria-label={label}
-        style={{ width: w, height: h }}
+        // Fluid images (w-full) keep their aspect ratio; fixed ones use w x h.
+        style={
+          className?.includes("w-full")
+            ? { aspectRatio: `${w} / ${h}` }
+            : { width: w, height: h }
+        }
         className={cn(
           "inline-flex max-w-full shrink-0 items-center justify-center rounded bg-elevated text-xxs font-semibold uppercase text-subtle",
           !internalName && !failed && "skeleton",

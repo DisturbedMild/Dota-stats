@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -20,6 +20,8 @@ const Logo = () => (
   </Link>
 );
 
+const noopSubscribe = () => () => {};
+
 const SoonBadge = () => (
   <span className="rounded bg-elevated px-1 py-px text-[9px] font-semibold uppercase tracking-wider text-subtle">
     Soon
@@ -29,11 +31,15 @@ const SoonBadge = () => (
 const Header = () => {
   const pathname = usePathname();
   const { open } = useSearch();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isMac, setIsMac] = useState(false);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
-  useEffect(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
+  // Track which path the menu was opened on so navigating closes it.
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const menuOpen = menuPath === pathname;
+  const setMenuOpen = (open: boolean) => setMenuPath(open ? pathname : null);
+  const isMac = useSyncExternalStore(
+    noopSubscribe,
+    () => /Mac|iPhone|iPad/.test(navigator.platform),
+    () => false,
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/60 bg-base/80 backdrop-blur-lg">
@@ -84,7 +90,7 @@ const Header = () => {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            onClick={() => setMenuOpen((v) => !v)}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
           </button>

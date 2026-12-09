@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 
 import { useTeams } from "@/common/api";
 import { APIContext } from "@/common/context/api-context";
-import { Team } from "@/types/teams/teams";
 import { cn } from "@/common/utils/cn";
 import { passthroughLoader, steamLoader } from "@/common/utils/images";
 import { NAV_ITEMS } from "@/components/layout/navigation";
 import { ChevronRightIcon, HashIcon, SearchIcon } from "@/components/ui/icons";
 import HeroImage from "@/components/ui/media/HeroImage";
+import { Team } from "@/types/teams/teams";
 
 type Result = {
   id: string;
@@ -148,8 +148,6 @@ const CommandPalette = ({ onClose }: { onClose: () => void }) => {
     return out;
   }, [query, heroes, items, teams]);
 
-  useEffect(() => setActive(0), [query]);
-
   useEffect(() => {
     listRef.current
       ?.querySelector<HTMLElement>(`[data-index="${active}"]`)
@@ -197,9 +195,12 @@ const CommandPalette = ({ onClose }: { onClose: () => void }) => {
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActive(0);
+            }}
             placeholder="Search heroes, items, teams or paste a match ID…"
-            className="h-14 w-full bg-transparent text-base text-fg placeholder:text-subtle focus:outline-none"
+            className="h-14 w-full bg-transparent text-base text-fg placeholder:text-subtle focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             role="combobox"
             aria-expanded="true"
             aria-controls={listId}

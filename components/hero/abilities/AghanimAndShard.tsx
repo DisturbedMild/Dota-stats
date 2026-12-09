@@ -40,7 +40,7 @@ const AghanimAndShard = () => {
 
   return (
     <div
-      className={`flex justify-center flex-col items-center w-12 h-12 bg-black/45 rounded cursor-pointer opacity-70 hover:opacity-100 transition-all hover:scale-110 shadow-xl  hover:shadow-black/40`}
+      className={`flex justify-center flex-col items-center w-12 h-12 bg-base/60 border border-line/70 rounded cursor-pointer opacity-70 hover:opacity-100 transition-all hover:scale-110 shadow-xl  hover:shadow-black/40`}
       onMouseEnter={() => setShowPopup(true)}
       onMouseLeave={() => setShowPopup(false)}
     >
@@ -60,13 +60,11 @@ const AghanimAndShard = () => {
         <div className="absolute -top-12 right-24">
           {aghanimAbility && (
             <AghanimPopup
-              key={Math.random() * 1000}
               aghanimAbility={aghanimAbility}
             />
           )}
           {shardAbility && (
             <AghanimShardPopup
-              key={Math.random() * 1000}
               aghanimShardAbility={shardAbility}
             />
           )}

@@ -7,28 +7,31 @@ type HeroItemsProps = {
   heroItemsPopularity: HeroItemsPopularity;
 };
 
+const PHASE_LABELS: Record<string, string> = {
+  start_game_items: "Starting items",
+  early_game_items: "Early game",
+  mid_game_items: "Mid game",
+  late_game_items: "Late game",
+};
+
 const HeroItems = ({ heroItemsPopularity }: HeroItemsProps) => {
-  const popularItems = Object.entries(heroItemsPopularity);
+  const phases = Object.entries(heroItemsPopularity);
 
   return (
-    <div className="">
-      <h3 className="mb-4 text-muted text-xls">
-        <span className="font-medium text-fg">Suggested Items</span>{" "}
-        Data from professional matches
+    <div>
+      <h3 className="mb-3 text-sm text-muted">
+        <span className="font-medium text-fg">Popular items</span> · data from professional matches
       </h3>
-      <article>
-        <header className="flex gap-4 px-6 py-2 rounded-t text-white uppercase table-head">
-          <div className="w-3/12 text-base">START GAME</div>
-          <div className="w-3/12 text-base cursor-pointer">EARLY GAME</div>
-          <div className="w-3/12 text-base cursor-pointer">MID GAME</div>
-          <div className="w-3/12 text-base cursor-pointer">LATE GAME</div>
-        </header>
-        <div className="grid grid-cols-4 gap-4 px-6 rounded-b border border-line/60 pb-4">
-          {popularItems.map((items) => (
-            <HeroItemsList key={items[0]} itemsList={items[1]} />
-          ))}
-        </div>
-      </article>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {phases.map(([phase, list]) => (
+          <section key={phase} className="card">
+            <h4 className="card-header text-xxs">{PHASE_LABELS[phase] ?? phase.replaceAll("_", " ")}</h4>
+            <div className="p-3">
+              <HeroItemsList itemsList={list} />
+            </div>
+          </section>
+        ))}
+      </div>
     </div>
   );
 };

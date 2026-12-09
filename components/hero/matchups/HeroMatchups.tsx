@@ -1,112 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
+import { cn } from "@/common/utils/cn";
 import HeroMatchupsItem from "@/components/hero/matchups/HeroMatchupsItem";
 import { SortedHeroMatchup } from "@/types/index";
 
-enum Sorting {
-  BY_GAMES,
-  BY_WINRATE,
-  BY_ADVANTAGE,
-}
-
-enum Toggle {
-  ASC = "ascending",
-  DESC = "descending",
-}
+type SortKey = "games_played" | "winrate" | "advantage";
 
 interface THeroMatchupProps {
   calculatedHeroMatchupsWinrateWithAdvantage: SortedHeroMatchup[];
 }
 
-const HeroMatchups = ({
-  calculatedHeroMatchupsWinrateWithAdvantage,
-}: THeroMatchupProps) => {
-  const [sortedHeroMatchups, setSortedHeroMatchups] = useState(
-    calculatedHeroMatchupsWinrateWithAdvantage,
-  );
-  const [sortBy, setSortBy] = useState<Sorting | null>(null);
-  const [orderBy, setOrderBy] = useState(Toggle.ASC);
+const COLUMNS: { key: SortKey; label: string }[] = [
+  { key: "games_played", label: "Games" },
+  { key: "winrate", label: "Win %" },
+  { key: "advantage", label: "Advantage" },
+];
 
-  const handleSorting = (sorting: Sorting) => {
-    if (sortBy === sorting) {
-      setOrderBy((prevState) =>
-        prevState === Toggle.ASC ? Toggle.DESC : Toggle.ASC,
-      );
-      // setSortBy(null);
-    } else {
-      setSortBy(sorting);
-      setOrderBy(Toggle.ASC);
+const HeroMatchups = ({ calculatedHeroMatchupsWinrateWithAdvantage }: THeroMatchupProps) => {
+  const [sortBy, setSortBy] = useState<SortKey>("games_played");
+  const [desc, setDesc] = useState(true);
+
+  const sorted = useMemo(
+    () =>
+      [...calculatedHeroMatchupsWinrateWithAdvantage].sort((a, b) =>
+        desc ? b[sortBy] - a[sortBy] : a[sortBy] - b[sortBy],
+      ),
+    [calculatedHeroMatchupsWinrateWithAdvantage, sortBy, desc],
+  );
+
+  const handleSorting = (key: SortKey) => {
+    if (key === sortBy) setDesc((d) => !d);
+    else {
+      setSortBy(key);
+      setDesc(true);
     }
   };
 
-  useEffect(() => {
-    switch (sortBy) {
-      case Sorting.BY_WINRATE:
-        orderBy === Toggle.DESC
-          ? setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => b.winrate - a.winrate),
-            )
-          : setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => a.winrate - b.winrate),
-            );
-      case Sorting.BY_ADVANTAGE:
-        orderBy === Toggle.DESC
-          ? setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => b.advantage - a.advantage),
-            )
-          : setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => a.advantage - b.advantage),
-            );
-      case Sorting.BY_GAMES:
-        orderBy === Toggle.DESC
-          ? setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => b.games_played - a.games_played),
-            )
-          : setSortedHeroMatchups((prevState) =>
-              prevState.sort((a, b) => a.games_played - b.games_played),
-            );
-    }
-  }, [sortBy, orderBy]);
-
   return (
     <>
-      <h3 className="mb-3 text-muted text-xls">
-        <span className="font-medium text-fg">Recent</span> Data from
-        professional matches
+      <h3 className="mb-3 text-sm text-muted">
+        <span className="font-medium text-fg">Matchups</span> · data from professional matches
       </h3>
-      <article className="rounded border-amber-50/50 border border-line/60">
-        <header className="flex px-6 py-2 rounded-t text-white uppercase table-head">
-          <div className="w-6/12 text-base">HERO</div>
-          <div
-            className="w-2/12 text-base text-center cursor-pointer"
-            onClick={() => handleSorting(Sorting.BY_GAMES)}
-          >
-            GAMES
-          </div>
-          <div
-            className="w-2/12 text-base text-center cursor-pointer"
-            onClick={() => handleSorting(Sorting.BY_WINRATE)}
-          >
-            WIN %
-          </div>
-          <div
-            className="w-2/12 text-base text-center cursor-pointer"
-            onClick={() => handleSorting(Sorting.BY_ADVANTAGE)}
-          >
-            ADVANTAGE
-          </div>
-        </header>
-        {sortedHeroMatchups &&
-          sortedHeroMatchups.map((matchup: SortedHeroMatchup) => (
-            <HeroMatchupsItem
-              key={matchup.hero_id}
-              id={matchup.hero_id}
-              games={matchup.games_played}
-              wins={matchup.wins}
-            />
+      <article className="card overflow-x-auto">
+        <header className="table-head flex min-w-[640px] items-center px-4 py-2.5">
+          <div className="w-6/12">Hero</div>
+          {COLUMNS.map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleSorting(key)}
+              aria-sort={sortBy === key ? (desc ? "descending" : "ascending") : undefined}
+              className={cn(
+                "w-2/12 text-center uppercase tracking-wider transition-colors hover:text-fg",
+                sortBy === key && "text-fg",
+              )}
+            >
+              {label}
+              {sortBy === key && <span className="ml-1 text-brand">{desc ? "↓" : "↑"}</span>}
+            </button>
           ))}
+        </header>
+        {sorted.map((matchup) => (
+          <HeroMatchupsItem
+            key={matchup.hero_id}
+            id={matchup.hero_id}
+            games={matchup.games_played}
+            wins={matchup.wins}
+          />
+        ))}
       </article>
     </>
   );

@@ -25,7 +25,7 @@ const CustomTooltip = (props) => {
     const { games_played, wins } = props.payload[0].payload;
     const winrate = ((wins * 100) / games_played).toFixed(2);
     return (
-      <div className="p-2 bg-black/40">
+      <div className="rounded-lg border border-line bg-surface/95 px-3 py-2 text-xs shadow-card">
         <p className="label">{props.label} Minutes</p>
         <p className="label">{games_played} Games</p>
         <p className="label">{winrate}% Wins</p>
@@ -48,11 +48,11 @@ const MatchesDuration = ({ heroMatchesDuration }: MatchesDurationProps) => {
 
   return (
     <>
-      <h3 className="mb-4 pl-4 text-muted text-xls">
+      <h3 className="mb-3 text-sm text-muted">
         <span className="font-medium text-fg">Duration</span> Data from
         professional matches
       </h3>
-      <article className="flex">
+      <article className="card p-4">
         <ResponsiveContainer width="100%" height={400}>
           <BarChart
             data={newHeroMatchesDuration}
@@ -63,15 +63,15 @@ const MatchesDuration = ({ heroMatchesDuration }: MatchesDurationProps) => {
               bottom: 5,
             }}
           >
-            <CartesianGrid stroke="#f5f5f533" />
-            <XAxis dataKey="duration_bin" />
-            <YAxis dataKey="games_played" />
+            <CartesianGrid stroke="rgb(39 48 64)" strokeDasharray="3 3" />
+            <XAxis dataKey="duration_bin" unit="m" tick={{ fill: "rgb(156 165 182)", fontSize: 11 }} stroke="rgb(39 48 64)" />
+            <YAxis dataKey="games_played" tick={{ fill: "rgb(156 165 182)", fontSize: 11 }} stroke="rgb(39 48 64)" />
             <Tooltip
               content={<CustomTooltip active={false} payload={[]} label={""} />}
               cursor={
                 <Rectangle
-                  fill="rgba(255,255,255, 0.2)"
-                  stroke="rgba(255,255,255, 0.2)"
+                  fill="rgb(255 255 255 / 0.05)"
+                  stroke="transparent"
                 />
               }
             />
@@ -81,13 +81,13 @@ const MatchesDuration = ({ heroMatchesDuration }: MatchesDurationProps) => {
                   key={match.games_played}
                   fill={
                     (match.wins * 100) / match.games_played > 50
-                      ? "rgba(34, 197,94, 0.5)"
-                      : "rgba(229, 184, 22, 0.5)"
+                      ? "rgb(74 222 128 / 0.45)"
+                      : "rgb(240 180 66 / 0.45)"
                   }
                   stroke={
                     (match.wins * 100) / match.games_played > 50
-                      ? "rgba(34, 197,94, 0.8)"
-                      : "rgba(229, 184, 22, 0.8)"
+                      ? "rgb(74 222 128 / 0.9)"
+                      : "rgb(240 180 66 / 0.9)"
                   }
                 />
               ))}

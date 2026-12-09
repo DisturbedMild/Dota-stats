@@ -2,25 +2,27 @@ import { ITeamPlayer } from "@/common/types";
 import TeamPlayer from "@/components/teams/team/teamPlayer";
 
 interface TeamPlayersProps {
-  players: ITeamPlayer[];
+  players?: ITeamPlayer[];
 }
 
 const TeamPlayers = ({ players }: TeamPlayersProps) => {
+  const current = players?.filter((player) => player.is_current_team_member) ?? [];
+
   return (
-    <div className="flex flex-col mb-6">
-      <h2 className="mb-2">Team players</h2>
-      <div className="flex px-6 py-2 rounded-t text-xls text-white uppercase table-head">
-        <div className="w-4/12">Name</div>
-        <div className="w-4/12 text-center">Games</div>
-        <div className="w-4/12 text-center">Winrate</div>
+    <section className="card overflow-hidden">
+      <h2 className="card-header">Current roster</h2>
+      <div className="table-head grid grid-cols-[minmax(0,1fr)_4rem_4.5rem] gap-3 px-4 py-2">
+        <span>Player</span>
+        <span className="text-right">Games</span>
+        <span className="text-right">Win %</span>
       </div>
-      {players?.map(
-        (player) =>
-          player.is_current_team_member && (
-            <TeamPlayer key={player.account_id} {...player} />
-          ),
+      {current.map((player) => (
+        <TeamPlayer key={player.account_id} {...player} />
+      ))}
+      {current.length === 0 && (
+        <p className="px-4 py-6 text-center text-sm text-muted">No roster data.</p>
       )}
-    </div>
+    </section>
   );
 };
 

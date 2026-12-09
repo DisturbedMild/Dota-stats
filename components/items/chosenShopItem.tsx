@@ -2,11 +2,10 @@
 
 import { useContext } from "react";
 import Image from "next/image";
-import { ImageLoaderProps } from "next/image";
 
 import { ItemsContext } from "@/common/context/items-context";
-import ChoseShopItemComponents from "@/components/items/chosenShopItemComponents";
 import { steamLoader } from "@/common/utils/images";
+import ChoseShopItemComponents from "@/components/items/chosenShopItemComponents";
 
 
 const ChosenShopItem = () => {

@@ -1,14 +1,11 @@
-import { ArrowRightIcon } from "@/components/ui/icons";
-import Image, { ImageLoaderProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ITeamMatch } from "@/common/types";
-import { calculatedTimeFromLastMatch } from "@/common/utils/calucateTime";
+import { formatDaysAgo } from "@/common/utils/calucateTime";
+import { cn } from "@/common/utils/cn";
 import { convertTime } from "@/common/utils/convertTime";
-
-const imageLoader = ({ src }: ImageLoaderProps) => {
-  return src;
-};
+import { passthroughLoader } from "@/common/utils/images";
 
 const TeamMatch = ({
   match_id,
@@ -21,66 +18,56 @@ const TeamMatch = ({
   start_time,
   duration,
 }: ITeamMatch) => {
-  const lastMatchTime = calculatedTimeFromLastMatch(start_time);
   const { minutes, seconds } = convertTime(duration);
-  const matchResult =
-    radiant && radiant_win
-      ? "Won match"
-      : !radiant && !radiant_win
-        ? "Won match"
-        : "Lost match";
+  const won = radiant === radiant_win;
+
   return (
-    <div className="flex items-center px-6 py-2 border border-line/60 rounded-t text-xls text-muted">
-      <div className="w-6/12">
-        <div>
-          <Link
-            href={`/matches/${match_id}`}
-            className="text-xs text-link transition-all hover:text-fg"
-          >
-            {match_id}
-            <ArrowRightIcon />
-          </Link>
-        </div>
-        <div className="text-xxs text-neutral-500">
-          {lastMatchTime === "0"
-            ? "Today"
-            : lastMatchTime === "1"
-              ? lastMatchTime + " day ago"
-              : lastMatchTime + " days ago"}
-          /{league_name}
-        </div>
+    <div className="table-row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 text-sm sm:grid-cols-[minmax(0,1fr)_5rem_5rem_minmax(0,12rem)]">
+      <div className="min-w-0">
+        <Link href={`/matches/${match_id}`} className="link font-mono text-xs">
+          #{match_id}
+        </Link>
+        <p className="truncate text-xs text-subtle">
+          {formatDaysAgo(start_time)} · {league_name || "Unknown league"}
+        </p>
       </div>
-      <div className="w-2/12 flex flex-col items-center justify-center text-xs">
-        <span>
+      <div className="flex justify-end sm:justify-center">
+        <span
+          className={cn(
+            "rounded px-2 py-0.5 text-xxs font-bold uppercase tracking-wider",
+            won ? "bg-win/15 text-win" : "bg-loss/15 text-loss",
+          )}
+        >
+          {won ? "Win" : "Loss"}
+        </span>
+      </div>
+      <div className="text-xs text-muted sm:text-center">
+        <span className="tabular-nums">
           {minutes}:{seconds}
         </span>
-        <span className="text-xxs">{radiant ? "Radiant" : "Dire"}</span>
+        <span className={cn("ml-2 sm:ml-0 sm:block", radiant ? "text-radiant" : "text-dire")}>
+          {radiant ? "Radiant" : "Dire"}
+        </span>
       </div>
-      <div
-        className="w-2/12 flex justify-center"
-        style={{ color: matchResult === "Won match" ? "#A8DF8E" : "#E11640" }}
+      <Link
+        href={`/teams/${opposing_team_id}`}
+        className="group flex min-w-0 items-center justify-end gap-2 sm:justify-start"
       >
-        {matchResult}
-      </div>
-      <div className="w-2/12 flex justify-center gap-2">
-        <div className="w-12 h-8 flex">
+        {opposing_team_logo && (
           <Image
             src={opposing_team_logo}
-            alt={opposing_team_name}
-            width={60}
-            height={28}
-            loader={imageLoader}
-            className="w-auto h-full"
+            alt=""
+            width={32}
+            height={24}
+            loader={passthroughLoader}
+            unoptimized
+            className="h-6 w-8 shrink-0 object-contain"
           />
-        </div>
-        <Link
-          href={`/teams/${opposing_team_id}`}
-          className="flex items-center text-xxs text-link transition-all hover:text-fg"
-        >
-          {opposing_team_name}
-          <ArrowRightIcon />
-        </Link>
-      </div>
+        )}
+        <span className="truncate text-xs text-muted transition-colors group-hover:text-fg">
+          {opposing_team_name || "Unknown"}
+        </span>
+      </Link>
     </div>
   );
 };

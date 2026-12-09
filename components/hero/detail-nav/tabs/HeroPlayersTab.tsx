@@ -1,11 +1,10 @@
 "use client";
 
-import ErrorState from "@/components/ui/feedback/ErrorState";
-import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
-
 import { useHeroPlayers } from "@/common/api";
 import { HeroDetailsTabList } from "@/components/hero/detail-nav/HeroDetailsTabList";
 import HeroPlayers from "@/components/hero/players/HeroPlayers";
+import ErrorState from "@/components/ui/feedback/ErrorState";
+import { SkeletonTable } from "@/components/ui/loaders/Skeleton";
 
 const HeroPlayersTab = ({ currentHero }: HeroDetailsTabList) => {
   const {

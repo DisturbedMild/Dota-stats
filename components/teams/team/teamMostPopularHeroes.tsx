@@ -2,24 +2,19 @@ import { ITeamMostPopularHero } from "@/common/types";
 import TeamMostPopularHero from "@/components/teams/team/TeamMostPopularHero";
 
 interface TeamMostPopularHeroesProps {
-  heroes: ITeamMostPopularHero[];
+  heroes?: ITeamMostPopularHero[];
 }
 
-const TeamMostPopularHeroes = ({ heroes }: TeamMostPopularHeroesProps) => {
-  return (
-    <div className="flex flex-col mb-6">
-      <h2 className="mb-2">Heroes Played</h2>
-      <div className="flex px-6 py-2 rounded-t text-xls text-white uppercase table-head">
-        <div className="w-8/12">HERO</div>
-        <div className="w-2/12 text-center">Games</div>
-        <div className="w-2/12 text-center">Winrate</div>
-      </div>
-      {heroes?.map(
-        (hero, index) =>
-          index <= 10 && <TeamMostPopularHero key={hero.hero_id} {...hero} />,
-      )}
+const TeamMostPopularHeroes = ({ heroes }: TeamMostPopularHeroesProps) => (
+  <section className="card overflow-hidden">
+    <h2 className="card-header">Most played heroes</h2>
+    <div className="table-head grid grid-cols-[minmax(0,1fr)_4rem_4.5rem] gap-3 px-4 py-2">
+      <span>Hero</span>
+      <span className="text-right">Games</span>
+      <span className="text-right">Win %</span>
     </div>
-  );
-};
+    {heroes?.slice(0, 10).map((hero) => <TeamMostPopularHero key={hero.hero_id} {...hero} />)}
+  </section>
+);
 
 export default TeamMostPopularHeroes;
