@@ -1,58 +1,59 @@
+import MatchBenchmarksTab from "@/components/match/tabs/benchmarks/MatchBenchmarksTab";
+import MatchChatTab from "@/components/match/tabs/chat/MatchChatTab";
+import MatchCombatTab from "@/components/match/tabs/combat/MatchCombatTab";
+import MatchDraftTab from "@/components/match/tabs/draft/MatchDraftTab";
+import MatchFarmTab from "@/components/match/tabs/farm/MatchFarmTab";
+import MatchGraphsTab from "@/components/match/tabs/graphs/MatchGraphsTab";
+import MatchItemsTab from "@/components/match/tabs/items/MatchItemsTab";
+import MatchLaningTab from "@/components/match/tabs/laning/MatchLaningTab";
+import MatchObjectivesTab from "@/components/match/tabs/objectives/MatchObjectivesTab";
 import MatchOverviewTab from "@/components/match/tabs/overview/MatchOverviewTab";
+import MatchPerformanceTab from "@/components/match/tabs/performance/MatchPerformanceTab";
+import MatchVisionTab from "@/components/match/tabs/vision/MatchVisionTab";
 import TabItem from "@/components/ui/tablist/TabItem";
 import TabList from "@/components/ui/tablist/TabList";
 
 const MatchTabList = () => {
-
   return (
-    <TabList activeTabIndex={0} className="mt-10">
+    <TabList activeTabIndex={0} className="mt-20 mb-10 border-b border-white/30 overflow-x-auto">
       <TabItem label="overview">
         <MatchOverviewTab />
       </TabItem>
       <TabItem label="benchmarks">
-        <MatchOverviewTab />
+        <MatchBenchmarksTab />
       </TabItem>
       <TabItem label="draft">
-        <MatchOverviewTab />
+        <MatchDraftTab />
       </TabItem>
       <TabItem label="performance">
-        <MatchOverviewTab />
+        <MatchPerformanceTab />
       </TabItem>
       <TabItem label="laning">
-        <MatchOverviewTab />
+        <MatchLaningTab />
       </TabItem>
       <TabItem label="combat">
-        <MatchOverviewTab />
+        <MatchCombatTab />
       </TabItem>
       <TabItem label="farm">
-        <MatchOverviewTab />
+        <MatchFarmTab />
       </TabItem>
       <TabItem label="items">
-        <MatchOverviewTab />
+        <MatchItemsTab />
       </TabItem>
       <TabItem label="graphs">
-        <MatchOverviewTab />
-      </TabItem>
-      <TabItem label="casts">
-        <MatchOverviewTab />
-      </TabItem>
-      <TabItem label="objectives">
-        <MatchOverviewTab />
+        <MatchGraphsTab />
       </TabItem>
       <TabItem label="vision">
-        <MatchOverviewTab />
+        <MatchVisionTab />
       </TabItem>
-      <TabItem label="actions">
-        <MatchOverviewTab />
+      <TabItem label="objectives">
+        <MatchObjectivesTab />
       </TabItem>
-      <TabItem label="teamfights">
-        <MatchOverviewTab />
-      </TabItem>
-      <TabItem label="analysis">
-        <MatchOverviewTab />
+      <TabItem label="chat">
+        <MatchChatTab />
       </TabItem>
     </TabList>
-  )
-}
+  );
+};
 
 export default MatchTabList;

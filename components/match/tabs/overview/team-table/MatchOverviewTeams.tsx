@@ -91,7 +91,7 @@ const MatchOverviewTeams = () => {
     })
     return updatedPlayers
   }
-  //@ts-ignore
+  // @ts-expect-error hero and facet can be undefined/null here, PlayerInfo expects them set
   const getUpdatedPlayers: PlayerInfo[] = updatedPlayers();
 
   const teams: { radiantTeam: PlayerInfo[], direTeam: PlayerInfo[] } = filterPlayersByTeam(getUpdatedPlayers);

@@ -42,7 +42,7 @@ const MatchOverviewTeamBuffs = ({permanent_buffs}: MatchOverviewTeamBuffsProps) 
           }
 
           return (
-            <div key={Math.random() * 1000}>
+            <div key={`${buff.permanent_buff}-${stacks}`}>
               {currentItemBuff ? (
                 <div className="relative w-max">
                   <Image src={currentItemBuff.img} loader={imageLoader} width={28} height={28}
