@@ -29,7 +29,7 @@ const AbilityPopup = ({ ability }: AbilityPopupProps) => {
     dispellable,
   } = ability;
   return (
-    <div className="absolute z-20 top-10 right-14 flex items-center p-1 w-[340px] max-w-[85vw] rounded-lg shadow-card cursor-pointer border border-line bg-surface transition-all">
+    <div className="p-1">
       <div className="p-2 w-full bg-elevated">
         <div className="flex items-center gap-4 pb-2 border-b border-line">
           {!error && (

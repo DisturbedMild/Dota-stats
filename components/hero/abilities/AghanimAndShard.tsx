@@ -8,12 +8,12 @@ import { useParams } from "next/navigation";
 
 import AghanimPopup from "@/components/hero/abilities/AghanimPopup";
 import AghanimShardPopup from "@/components/hero/abilities/AghanimShardPopup";
+import HoverPopover from "@/components/ui/popover/HoverPopover";
 import {Abilities, Ability, AghDescription} from "@/types/index";
 
 const AghanimAndShard = () => {
   const abilities: Record<string, Ability> = JSON.parse(JSON.stringify(abilitiesData))
   const { heroId } = useParams<{ heroId: string }>();
-  const [showPopup, setShowPopup] = useState(false);
   const [aghanimAbility, setAghanimAbility] = useState<Ability | null>(null);
   const [shardAbility, setShardAbility] = useState<Ability | null>(null);
 
@@ -39,10 +39,21 @@ const AghanimAndShard = () => {
   }, [heroId]);
 
   return (
-    <div
-      className={`flex justify-center flex-col items-center w-12 h-12 bg-base/60 border border-line/70 rounded cursor-pointer opacity-70 hover:opacity-100 transition-all hover:scale-110 shadow-xl  hover:shadow-black/40`}
-      onMouseEnter={() => setShowPopup(true)}
-      onMouseLeave={() => setShowPopup(false)}
+    <HoverPopover
+      className="flex justify-center flex-col items-center w-12 h-12 bg-base/60 border border-line/70 rounded cursor-pointer opacity-70 hover:opacity-100 transition-all hover:scale-110 shadow-xl  hover:shadow-black/40"
+      popupClassName="w-[308px]"
+      content={
+        (aghanimAbility || shardAbility) && (
+          <div className="flex flex-col gap-1 p-1">
+            {aghanimAbility && (
+              <AghanimPopup aghanimAbility={aghanimAbility} />
+            )}
+            {shardAbility && (
+              <AghanimShardPopup aghanimShardAbility={shardAbility} />
+            )}
+          </div>
+        )
+      }
     >
       <Image
         src={"/icons/scepter.png"}
@@ -56,21 +67,7 @@ const AghanimAndShard = () => {
         height={20}
         alt="Talent Tree"
       />
-      {showPopup && (
-        <div className="absolute -top-12 right-24">
-          {aghanimAbility && (
-            <AghanimPopup
-              aghanimAbility={aghanimAbility}
-            />
-          )}
-          {shardAbility && (
-            <AghanimShardPopup
-              aghanimShardAbility={shardAbility}
-            />
-          )}
-        </div>
-      )}
-    </div>
+    </HoverPopover>
   );
 };
 
