@@ -4,7 +4,7 @@ import { useState } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import ChartTooltipBox from "../shared/ChartTooltip";
-import { CHART_AXIS, CHART_GRID, PLAYER_SERIES_COLORS } from "../shared/colors";
+import { CHART_AXIS, CHART_CURSOR, CHART_GRID, CHART_SURFACE, PLAYER_SERIES_COLORS } from "../shared/colors";
 import { formatAxis, formatNumber } from "../shared/format";
 import { legendFormatter } from "../shared/legendFormatter";
 import TeamHeading from "../shared/TeamHeading";
@@ -63,7 +63,7 @@ const TeamPanel = ({ side, teamName, players, metric, maxValue }: TeamPanelProps
             allowDataOverflow={false}
           />
           <Tooltip
-            cursor={{ stroke: "rgba(255,255,255,0.4)" }}
+            cursor={{ stroke: CHART_CURSOR }}
             content={({ active, payload, label }) => {
               if (!active || !payload?.length) return null;
               const rows = [...payload]
@@ -86,7 +86,7 @@ const TeamPanel = ({ side, teamName, players, metric, maxValue }: TeamPanelProps
               stroke={PLAYER_SERIES_COLORS[index % PLAYER_SERIES_COLORS.length]}
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 4, stroke: "#1B262C", strokeWidth: 2 }}
+              activeDot={{ r: 4, stroke: CHART_SURFACE, strokeWidth: 2 }}
               isAnimationActive={false}
             />
           ))}
@@ -110,11 +110,11 @@ const PlayerProgressChart = ({ radiant, dire, radiantName, direName }: PlayerPro
   const niceMax = Math.ceil(maxValue / 10 ** Math.floor(Math.log10(maxValue))) * 10 ** Math.floor(Math.log10(maxValue));
 
   return (
-    <section className="mb-10">
+    <section className="card mb-8 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="text-sm font-medium text-white">Hero progression</h3>
-          <p className="text-xls text-neutral-400">Running totals per minute. Both teams use the same scale.</p>
+          <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-fg">Hero progression</h3>
+          <p className="text-xls text-muted">Running totals per minute. Both teams use the same scale.</p>
         </div>
         <SegmentedControl label="Progression metric" value={metric} onChange={setMetric} options={METRICS} />
       </div>

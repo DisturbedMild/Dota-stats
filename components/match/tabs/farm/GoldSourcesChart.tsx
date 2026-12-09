@@ -3,7 +3,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import ChartTooltipBox from "../shared/ChartTooltip";
-import { CHART_AXIS, CHART_GRID, PLAYER_SERIES_COLORS } from "../shared/colors";
+import { CHART_AXIS, CHART_BAR_CURSOR, CHART_GRID, CHART_SURFACE, PLAYER_SERIES_COLORS } from "../shared/colors";
 import { formatAxis, formatNumber } from "../shared/format";
 import { legendFormatter } from "../shared/legendFormatter";
 import { MatchPlayer } from "../shared/types";
@@ -61,15 +61,15 @@ const GoldSourcesChart = ({ players }: { players: MatchPlayer[] }) => {
   const data = players.map(toRow);
 
   return (
-    <section className="mb-8">
-      <h3 className="mb-1 text-sm font-medium text-white">Where the gold came from</h3>
-      <p className="mb-4 text-xls text-neutral-400">Gold earned by source for every hero, Radiant first.</p>
+    <section className="card mb-8 p-4 sm:p-6">
+      <h3 className="mb-1 font-display text-sm font-semibold uppercase tracking-wider text-fg">Where the gold came from</h3>
+      <p className="mb-4 text-xls text-muted">Gold earned by source for every hero, Radiant first.</p>
       <ResponsiveContainer width="100%" height={Math.max(320, data.length * 40)}>
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 24, bottom: 0, left: 8 }} barCategoryGap={8}>
           <CartesianGrid stroke={CHART_GRID} horizontal={false} />
           <XAxis type="number" tickFormatter={formatAxis} stroke={CHART_AXIS} tick={{ fontSize: 12 }} />
           <YAxis type="category" dataKey="name" width={140} stroke={CHART_AXIS} tick={{ fontSize: 12 }} />
-          <Tooltip content={<GoldTooltip />} cursor={{ fill: "rgba(255,255,255,0.06)" }} />
+          <Tooltip content={<GoldTooltip />} cursor={{ fill: CHART_BAR_CURSOR }} />
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} formatter={legendFormatter} />
           {SOURCES.map((source, index) => (
             <Bar
@@ -78,7 +78,7 @@ const GoldSourcesChart = ({ players }: { players: MatchPlayer[] }) => {
               name={source.label}
               stackId="gold"
               fill={PLAYER_SERIES_COLORS[index]}
-              stroke="#1B262C"
+              stroke={CHART_SURFACE}
               strokeWidth={2}
               radius={index === SOURCES.length - 1 ? [0, 4, 4, 0] : 0}
               isAnimationActive={false}

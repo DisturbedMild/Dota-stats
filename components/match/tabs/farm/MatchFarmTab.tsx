@@ -6,7 +6,7 @@ import { useMatchPlayers } from "../shared/useMatchPlayers";
 import GoldSourcesChart from "./GoldSourcesChart";
 
 const columns: StatColumn[] = [
-  { key: "nw", label: "Net worth", render: (p) => <span className="text-amber-400">{formatNumber(p.raw.net_worth)}</span> },
+  { key: "nw", label: "Net worth", render: (p) => <span className="text-gold">{formatNumber(p.raw.net_worth)}</span> },
   { key: "gpm", label: "GPM", render: (p) => formatNumber(p.raw.gold_per_min) },
   { key: "xpm", label: "XPM", render: (p) => formatNumber(p.raw.xp_per_min) },
   { key: "lh", label: "LH", description: "Last hits", render: (p) => formatNumber(p.raw.last_hits) },

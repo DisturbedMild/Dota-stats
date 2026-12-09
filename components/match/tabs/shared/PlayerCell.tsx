@@ -10,14 +10,14 @@ const PlayerCell = ({ player }: { player: MatchPlayer }) => (
       {player.raw.account_id ? (
         <Link
           href={`/players/${player.raw.account_id}`}
-          className="text-xls text-light-blue truncate transition-colors hover:text-cyan-500"
+          className="text-xls link truncate"
         >
           {player.playerName}
         </Link>
       ) : (
-        <span className="text-xls text-neutral-400 truncate">{player.playerName}</span>
+        <span className="text-xls text-muted truncate">{player.playerName}</span>
       )}
-      <span className="text-xs text-neutral-500 truncate">{player.heroName}</span>
+      <span className="text-xs text-subtle truncate">{player.heroName}</span>
     </div>
   </div>
 );
